@@ -35,7 +35,7 @@ export default function About() {
           Eket’s tech training, software and coworking hub since 2020.
         </p>
       </section>
-      <div className="afr-about-photo afr-about-event-photo afr-about-owner-photo">
+      <div className="afr-about-photo afr-about-event-photo afr-about-owner-photo" data-afr-scene="story">
         <Image
           src="/Images/community-2026/about-community-owner.webp"
           alt="Illustrative view of three people collaborating at a laptop in the AfricInnovate workspace."
@@ -44,7 +44,7 @@ export default function About() {
           className="afr-photo"
         />
       </div>
-      <section className="afr-section afr-grid afr-grid-two">
+      <section className="afr-section afr-grid afr-grid-two afr-purpose">
         <article className="afr-card">
           <p className="afr-kicker">01 · Mission</p>
           <h2>Make tech accessible.</h2>

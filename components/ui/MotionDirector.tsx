@@ -47,11 +47,11 @@ export default function MotionDirector() {
         pending.add(element)
         intersections?.observe(element)
       }
+      // Observe standalone artwork too, before assigning generic card reveals.
+      main.querySelectorAll<HTMLElement>('[data-afr-scene]').forEach(element => observe(element, 'scene'))
       main.querySelectorAll<HTMLElement>('section').forEach(section => {
         const hero = section.matches('.afr-page-hero,.afr-page-intro,.afr-training-hero,.afr-partners-hero,.afr-careers-hero,[class*="_hero__"]')
           && Boolean(section.querySelector('h1'))
-        // Artwork can sit below the fold on phones. Start only when it enters view.
-        section.querySelectorAll<HTMLElement>(':scope > [data-afr-scene],:scope > div > [data-afr-scene]').forEach(element => observe(element, 'scene'))
         if (hero) {
           section.querySelectorAll<HTMLElement>('h1,.afr-lead,.afr-actions,[class*="_heroCopy__"],[class*="_actions__"]').forEach((element, index) => {
             // Nested action clusters should move as one, not compound transforms.

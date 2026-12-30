@@ -25,7 +25,7 @@ export default function Workspace() {
             Find a workspace for productive days, collaborative projects and
             community gatherings at 16 Uqua Road, Eket.
           </p>
-          <div className="afr-workspace-price">
+          <div className="afr-workspace-price" data-afr-scene="rate">
             <p>Starting from <strong>₦2,000</strong></p>
             <span>Unlimited internet access and a comfortable work environment.</span>
           </div>
@@ -40,7 +40,7 @@ export default function Workspace() {
             </a>
           </div>
         </div>
-        <div className="afr-training-hero-art afr-workspace-hero-art">
+        <div className="afr-training-hero-art afr-workspace-hero-art" data-afr-scene="workspace">
           <Image
             src="/Images/workspace-hero-large-owner.webp"
             alt="Illustrative workspace artwork featuring two AfricInnovate community members at laptops with a golden orbit."
@@ -49,6 +49,10 @@ export default function Workspace() {
             sizes="(max-width:900px) 100vw, (max-width:1240px) 50vw, 585px"
             priority
           />
+          {/* Match the source orbit inside the existing cropped frame. */}
+          <svg className="afr-desk-orbit" viewBox="0 0 395 314" aria-hidden="true" focusable="false">
+            <path pathLength="1" d="M54 214 C-5 244 111 274 192 271 S407 227 355 199" />
+          </svg>
         </div>
       </section>
       <section className="afr-section">

@@ -26,13 +26,13 @@ export default function Partners() {
         </p>
         <ContactEnquiryButton kind={PARTNERSHIP_ENQUIRY}>Propose a partnership</ContactEnquiryButton>
         </div>
-        <div className="afr-partners-photo">
+        <div className="afr-partners-photo" data-afr-scene="partners">
           <Image src="/Images/partnerships-hero-owner.webp" alt="Illustrative image of four people discussing ideas together at an AfricInnovate table." fill sizes="(max-width:740px) 100vw, 52vw" className="afr-photo" priority />
         </div>
       </section>
       <section className="afr-section">
         <h2>Ways to collaborate.</h2>
-        <div className="afr-grid afr-grid-three afr-steps">
+        <div className="afr-grid afr-grid-three afr-steps afr-collaboration">
           {[
             [
               'Schools & universities',

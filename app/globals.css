@@ -2300,3 +2300,101 @@ button {
   }
   .afr-delivery-progress { --ink-time: 1.44s; --ink-delay: .2s; }
 }
+
+/* Co-working, About, Partnerships and Careers. The photographs stay stationary. */
+.afr-desk-orbit {
+  position: absolute;
+  width: 115.16%;
+  height: auto;
+  left: -8.6%;
+  top: -11.64%;
+  fill: none;
+  stroke: #fff8cf;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: .16 1;
+  pointer-events: none;
+  opacity: 0;
+}
+@keyframes afr-frame-open {
+  from { scale: 1 1; opacity: .9; }
+  to { scale: 1 0; opacity: 0; }
+}
+@keyframes afr-meet {
+  from { scale: 0 1; opacity: 0; }
+  25% { opacity: .9; }
+  68% { scale: 1 1; opacity: 1; }
+  to { scale: 1 1; opacity: 0; }
+}
+@keyframes afr-climb {
+  from { translate: 0 105%; }
+  to { translate: 0 -105%; }
+}
+@keyframes afr-side-entry {
+  from { opacity: .68; translate: var(--afr-offset, -10px) 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .afr-workspace-hero-art[data-afr-motion-visible] .afr-desk-orbit {
+    animation: afr-light 1.65s .18s ease-in-out backwards;
+  }
+  .afr-workspace-price[data-afr-motion-visible] {
+    animation: afr-side-entry var(--afr-reveal) .12s var(--afr-ease-out) backwards;
+  }
+  .afr-about-owner-photo[data-afr-motion-visible]::before,
+  .afr-about-owner-photo[data-afr-motion-visible]::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: 16%;
+    background: linear-gradient(#000024, #00002477);
+    pointer-events: none;
+    transform-origin: top;
+    animation: afr-frame-open 1s var(--afr-ease-out) both;
+  }
+  .afr-about-owner-photo[data-afr-motion-visible]::after {
+    inset: auto 0 0;
+    transform-origin: bottom;
+    background: linear-gradient(transparent, #000024);
+  }
+  .afr-partners-photo[data-afr-motion-visible]::before,
+  .afr-partners-photo[data-afr-motion-visible]::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 50%;
+    background: linear-gradient(90deg, transparent, var(--afr-gold) 85%, #fff7d5);
+    transform-origin: left;
+    pointer-events: none;
+    animation: afr-meet 1.45s var(--afr-ease-out) both;
+  }
+  .afr-partners-photo[data-afr-motion-visible]::after {
+    left: 50%;
+    transform-origin: right;
+    background: linear-gradient(270deg, transparent, var(--afr-gold) 85%, #fff7d5);
+  }
+  .afr-careers-photo[data-afr-motion-visible]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(transparent 20%, var(--afr-gold), transparent 80%) right / 3px 100% no-repeat;
+    animation: afr-climb 1.25s ease-in-out both;
+  }
+  [data-afr-scene='trainer'][data-afr-motion-visible]:not(:focus-within) {
+    animation: afr-settle var(--afr-reveal) var(--afr-ease-out) backwards;
+  }
+  .afr-careers-trainer a svg { transition: translate var(--afr-disclose) var(--afr-ease-out); }
+  .afr-careers-trainer a:is(:hover,:focus-visible) svg { translate: 2px -2px; }
+  @media (min-width: 901px) {
+    .afr-purpose > .afr-card[data-afr-motion-visible],
+    .afr-collaboration > .afr-card[data-afr-motion-visible]:not(:nth-child(3n + 2)) {
+      animation-name: afr-side-entry;
+    }
+    .afr-purpose > .afr-card:last-child,
+    .afr-collaboration > .afr-card:nth-child(3n) { --afr-offset: 10px; }
+  }
+}

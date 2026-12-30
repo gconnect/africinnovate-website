@@ -18,12 +18,12 @@ export default function Careers() {
           <h1 id="careers-title">Help build the next<br /><span>generation of innovators.</span></h1>
           <p className="afr-lead">Help us make practical tech education and digital <span className="afr-careers-lead-end">solutions accessible to more people.</span></p>
         </div>
-        <div className="afr-careers-photo">
+        <div className="afr-careers-photo" data-afr-scene="careers">
           <Image src="/Images/careers-hero-owner.webp" alt="Illustrative image of four technology community members collaborating on a laptop at AfricInnovate." fill sizes="(max-width: 740px) 100vw, 52vw" className="afr-photo" priority />
         </div>
       </section>
       <section className={styles.page + ' afr-careers-trainer'} id="afr-trainer-talent-pool" aria-labelledby="trainer-title">
-        <div className={styles.trainerPool}>
+        <div className={styles.trainerPool} data-afr-scene="trainer">
           <div>
             <h2 id="trainer-title">Join our trainer talent pool.</h2>
             <p>Experienced trainers across our technology and digital skills tracks can register their interest in future programmes and short-term teaching assignments. This is an expression of interest, not an open vacancy or guaranteed employment.</p>
