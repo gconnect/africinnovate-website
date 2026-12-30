@@ -5,6 +5,27 @@ import { useEffect, useRef, useState } from 'react'
 
 const communityPhotos = [
   {
+    src: '/Images/community-2026/get-skilled-up-2025-training.webp',
+    alt: 'Adult learners working together on laptops at AfricInnovate’s Get Skilled Up training programme in 2025.',
+    label: 'Adult tech training',
+    date: 'Get Skilled Up · 2025',
+    position: 'center 49%',
+  },
+  {
+    src: '/Images/children-bootcamp/2026-instructor-wide.webp',
+    alt: 'Facilitators guiding children at laptops in the July 2026 AfricInnovate children’s tech bootcamp.',
+    label: 'Children’s tech training',
+    date: 'Bootcamp · 2026',
+    position: 'center 55%',
+  },
+  {
+    src: '/Images/community-2026/django-girls-2026.webp',
+    alt: 'Participants working together on laptops at the Django Girls Eket coding workshop.',
+    label: 'Django Girls Eket workshop',
+    date: 'July 2026',
+    position: 'center',
+  },
+  {
     src: '/Images/community-2026/devfest-eket-2026-speaker.webp',
     alt: 'A speaker presenting at DevFest Eket 2026 at AfricInnovate',
     label: 'DevFest Eket 2026',
@@ -24,13 +45,6 @@ const communityPhotos = [
     label: 'Eket WordPress Community',
     date: 'Community event',
     position: 'center 55%',
-  },
-  {
-    src: '/Images/community-2026/django-girls-2026.webp',
-    alt: 'Participants working together on laptops at the Django Girls Eket workshop',
-    label: 'Django Girls Eket',
-    date: 'July 2026',
-    position: 'center',
   },
   {
     src: '/Images/community-2026/build-ai-demo-2026.webp',
