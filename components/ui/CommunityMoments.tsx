@@ -136,7 +136,7 @@ export default function CommunityMoments() {
           <figure className="afr-photo-tile" key={photo.src}>
             <div>
               <Image src={photo.src} alt={photo.alt} fill
-                sizes="(max-width:540px) 85vw, (max-width:900px) 48vw, 33vw"
+                sizes="(max-width:540px) 85vw, (max-width:900px) 48vw, (max-width:1232px) 33vw, 390px"
                 style={{ objectPosition: photo.position }}
                 className="afr-photo"
               />

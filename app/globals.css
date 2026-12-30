@@ -1184,13 +1184,13 @@ button {
   gap: 0.75rem;
   flex: 1;
 }
-.afr-substack-cardbody h3 {
+.afr-substack-cardbody :is(h2,h3) {
   font-size: 1.2rem;
   line-height: 1.35;
   font-weight: 750;
   margin: 0;
 }
-.afr-substack-cardbody h3 a:hover {
+.afr-substack-cardbody :is(h2,h3) a:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -1238,7 +1238,7 @@ button {
 .afr-event-flyer { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 375px; overflow: hidden; border-radius: .65rem; background: #0d1335; }
 .afr-event-flyer img { object-fit: contain; }
 .afr-event-body { min-width: 0; }
-.afr-event-body h3 { font-size: clamp(1.65rem, 3.4vw, 2.55rem); line-height: 1.2; margin-block: .35rem .75rem; }
+.afr-event-body :is(h2,h3) { font-size: clamp(1.65rem, 3.4vw, 2.55rem); line-height: 1.2; margin-block: .35rem .75rem; }
 .afr-event-body .afr-event-date { font-size: 1.08rem; font-weight: 650; color: #fff; }
 .afr-event-body .afr-button { display: inline-flex; margin-top: .65rem; }
 .afr-event-closed { font-weight: 650; }
@@ -2463,4 +2463,47 @@ button {
   [data-afr-editions] .afr-substack-card:is(:hover,:focus-within) .afr-substack-read {
     translate: 4px 0;
   }
+}
+
+/* Keyboard access and touch targets share the same layout across both routers. */
+.afr-skip {
+  position: fixed;
+  z-index: 100;
+  inset: .75rem auto auto .75rem;
+  padding: .75rem 1rem;
+  border-radius: .5rem;
+  background: var(--afr-navy);
+  color: var(--afr-ink);
+  transform: translateY(-160%);
+}
+.afr-skip:focus { transform: none; }
+#main-content { scroll-margin-top: 5.5rem; }
+#main-content :is(a,button,input,select,textarea,summary):focus-visible {
+  scroll-margin-block: 6rem 1rem;
+}
+@media (max-width: 1050px) {
+  .afr-menu, .afr-announcement-dismiss, .afr-kids-dialog-close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .afr-navlinks.afr-open :is(a,button) { min-height: 44px; }
+  .afr-navlinks.afr-open { overscroll-behavior: contain; }
+  body :is(main, [role='dialog']) :is(input:not([type='checkbox']), select, textarea) {
+    font-size: max(1rem, 16px);
+  }
+}
+@media (max-width: 420px) {
+  .afr-announcement-details > span { text-wrap: balance; min-height: 2.8em; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll(root block)) {
+    .afr-scroll-progress[data-afr-scroll-ready='true'] {
+      animation: afr-reading linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes afr-reading {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }

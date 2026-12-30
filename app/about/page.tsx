@@ -40,7 +40,7 @@ export default function About() {
           src="/Images/community-2026/about-community-owner.webp"
           alt="Illustrative view of three people collaborating at a laptop in the AfricInnovate workspace."
           fill
-          sizes="100vw"
+          sizes="(max-width: 1232px) calc(100vw - 32px), 1200px"
           className="afr-photo"
         />
       </div>

@@ -2,6 +2,7 @@ import { SUBSTACK } from '@/lib/siteContent'
 import { substackPosts } from '@/lib/substackPosts'
 
 export default function SubstackShowcase({ full }: { full?: boolean }) {
+  const Heading = full ? 'h2' : 'h3'
   const posts = full ? substackPosts : substackPosts.slice(0, 3)
   return (
     <section
@@ -40,14 +41,14 @@ export default function SubstackShowcase({ full }: { full?: boolean }) {
                 <span>·</span>
                 <time dateTime={post.date}>{post.dateLabel}</time>
               </p>
-              <h3>
+              <Heading>
                 <a href={post.url}>{post.title}</a>
-              </h3>
+              </Heading>
               <p>{post.summary}</p>
               <a
                 className="afr-textlink afr-substack-read"
                 href={post.url}
-                aria-label={'Read ' + post.title + ' on Substack'}
+                aria-label={'Read article ↗ ' + post.title + ' on Substack'}
               >
                 Read article ↗
               </a>

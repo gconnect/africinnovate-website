@@ -75,7 +75,7 @@ export default function OpportunityBoard({
           <div className={styles.boardHeader}>
             <div>
               <span className={styles.sectionTag}>CURATED SHORTLIST</span>
-              <h3>Discover featured opportunities</h3>
+              <h2>Discover featured opportunities</h2>
               <p>
                 Jobs, internships, hackathons and programmes across our training tracks. Apply on the original source.
               </p>
@@ -163,7 +163,7 @@ export default function OpportunityBoard({
                     </span>
                     <span>{item.organisation}</span>
                   </div>
-                  <h4>{item.title}</h4>
+                  <h3>{item.title}</h3>
                   <p className={styles.listingLocation}>{item.location} · {item.level}</p>
                   <div className={styles.trackTags}>{opportunityTracks.filter(t => item.tracks.includes(t.id)).map(t => <span key={t.id}>{t.title}</span>)}</div>
                   <p className={styles.listingCopy}>{item.detail}</p>
@@ -212,11 +212,11 @@ export default function OpportunityBoard({
           ) : (
             <div className={styles.emptyBoard}>
               <FiSearch aria-hidden />
-              <h4>
+              <h3>
                 {available.length === 0
                   ? 'A fresh shortlist is being prepared.'
                   : 'No matching opportunities.'}
-              </h4>
+              </h3>
               <p>
                 {available.length === 0
                   ? 'See the discovery platforms below for their latest opportunities.'
@@ -230,7 +230,7 @@ export default function OpportunityBoard({
         <p className={styles.careersLink}>Interested in working with AfricInnovate? <Link href="/careers">Visit our careers page <FiArrowUpRight aria-hidden /></Link></p>
         <div className={styles.sourceHeading}>
           <div>
-            <h3>Bookmark the opportunity platforms.</h3>
+            <h2>Bookmark the opportunity platforms.</h2>
           </div>
         </div>
         <div className={styles.sourceGrid}>
@@ -250,7 +250,7 @@ export default function OpportunityBoard({
           ))}
         </div>
         <aside className={styles.safetyCard} aria-label="Apply safely">
-          <h4>Apply safely</h4>
+          <h3>Apply safely</h3>
           <ul>
             <li>External listings: apply directly at the original source.</li>
             <li>Check location, eligibility, fees and terms.</li>

@@ -166,7 +166,7 @@ export default function Services() {
                 <p className="afr-kicker">{category}</p>
                 <h3>{name}</h3>
                 <p>{detail}</p>
-                <a className="afr-product-link" href={href} target="_blank" rel="noopener noreferrer" aria-label={'Visit ' + name + ' website (opens in a new tab)'}>Visit website <FiExternalLink aria-hidden="true" /></a>
+                <a className="afr-product-link" href={href} target="_blank" rel="noopener noreferrer" aria-label={'Visit website for ' + name + ' (opens in a new tab)'}>Visit website <FiExternalLink aria-hidden="true" /></a>
               </div>
             </article>
           ))}

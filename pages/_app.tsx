@@ -9,7 +9,7 @@ export default function PageApp({ Component, pageProps }: AppProps) {
   return (
     <ModalProvider>
       <AppHeader initialNow={typeof pageProps.now === 'number' ? pageProps.now : undefined} />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <Component {...pageProps} />
       </main>
       <AppFooter />

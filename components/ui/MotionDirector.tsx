@@ -13,6 +13,7 @@ export default function MotionDirector() {
     const main = document.getElementById('main-content')
     if (!main || !('IntersectionObserver' in window)) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const nativeProgress = window.CSS?.supports('animation-timeline: scroll(root block)')
     let intersections: IntersectionObserver | undefined
     let mutations: MutationObserver | undefined
     let scanFrame = 0
@@ -28,7 +29,7 @@ export default function MotionDirector() {
       progress.current?.style.setProperty('--afr-scroll-progress', String(value))
     }
     const scheduleProgress = () => {
-      if (!scrollFrame) scrollFrame = requestAnimationFrame(updateProgress)
+      if (!nativeProgress && !scrollFrame) scrollFrame = requestAnimationFrame(updateProgress)
     }
 
     // Target individual visible blocks rather than animating long entire pages.
@@ -108,12 +109,14 @@ export default function MotionDirector() {
       // A rotating word changes neither the reveal targets nor the page structure.
       mutations = new MutationObserver(records => {
         if (records.some(({ target }) =>
-          !(target instanceof Element && target.closest('.afr-rotator'))
+          !(target instanceof Element && target.closest('.afr-rotator,dialog'))
         )) scheduleScan()
       })
       mutations.observe(main, { childList: true, subtree: true })
-      window.addEventListener('scroll', scheduleProgress, { passive: true })
-      window.addEventListener('resize', scheduleProgress, { passive: true })
+      if (!nativeProgress) {
+        window.addEventListener('scroll', scheduleProgress, { passive: true })
+        window.addEventListener('resize', scheduleProgress)
+      }
       progress.current?.setAttribute('data-afr-scroll-ready', 'true')
       scan()
     }

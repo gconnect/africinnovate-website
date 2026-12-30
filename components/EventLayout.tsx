@@ -9,6 +9,7 @@ import { getUpcomingPlannedEvents, visiblePastHighlights, registrationIsOpen, se
 import { FUTURE_COHORT_FORM_URL } from '@/lib/siteContent'
 import { useEventClock } from '@/lib/useEventClock'
 export default function EventLayout({ data, full = false, now }: { data: PostType[]; full?: boolean; now?: number }) {
+  const Heading = full ? 'h2' : 'h3'
   const current = useEventClock(now)
   // The server supplies the initial time; fallback to highlights until hydration where unavailable.
   const local = current === null ? [] : getUpcomingPlannedEvents(current)
@@ -39,7 +40,7 @@ export default function EventLayout({ data, full = false, now }: { data: PostTyp
               {event.image && <div className="afr-event-flyer"><Image src={event.image} alt={event.alt} fill sizes="(max-width:740px) 100vw, 320px" /></div>}
               <div className="afr-event-body">
                 {event.cohort && <p className="afr-kicker">{event.cohort}</p>}
-                <h3>{event.title}</h3>
+                <Heading>{event.title}</Heading>
                 <p className="afr-event-date">Starts {event.dateLabel}</p>
                 <p>{event.detail}</p>
                 {(event.duration || event.price) && <div className="afr-pills">{event.duration && <span>{event.duration}</span>}{event.price && <span>{event.price}</span>}</div>}

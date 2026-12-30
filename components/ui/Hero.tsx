@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Signal from './Signal'
 import Link from 'next/link'
 const roles = [
@@ -26,6 +26,7 @@ const metrics = [
   ['100+', 'Events hosted'],
 ]
 export default function Hero() {
+  const hero = useRef<HTMLElement>(null)
   const [role, setRole] = useState(0)
   const [paused, setPaused] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
@@ -41,22 +42,30 @@ export default function Hero() {
   }, [])
   useEffect(() => {
     if (paused) return
+    let visible = true
     let timer: number | undefined
     const sync = () => {
       window.clearInterval(timer)
-      if (!document.hidden) {
+      if (visible && !document.hidden) {
         timer = window.setInterval(() => setRole(i => (i + 1) % roles.length), 4200)
       }
     }
+    const observer = 'IntersectionObserver' in window ? new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting === visible) return
+      visible = entry.isIntersecting
+      sync()
+    }) : null
+    if (hero.current) observer?.observe(hero.current)
     sync()
     document.addEventListener('visibilitychange', sync)
     return () => {
+      observer?.disconnect()
       document.removeEventListener('visibilitychange', sync)
       window.clearInterval(timer)
     }
   }, [paused])
   return (
-    <section className="afr-home-hero afr-enter">
+    <section ref={hero} className="afr-home-hero afr-enter">
       <Signal />
       <div className="afr-shell afr-center-hero">
         <h1>

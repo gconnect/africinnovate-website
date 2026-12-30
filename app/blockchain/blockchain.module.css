@@ -777,7 +777,7 @@
   letter-spacing: 0.08em;
   margin-bottom: 12px;
 }
-.boardHeader h3 {
+.boardHeader h2 {
   font-size: clamp(1.5rem, 2.6vw, 2.15rem);
   margin-bottom: 7px;
 }
@@ -931,8 +931,8 @@
 .listingKind svg {
   font-size: 0.9rem;
 }
-.listing h4,
-.emptyBoard h4 {
+.listing h3,
+.emptyBoard h3 {
   color: var(--white);
   font-weight: 800;
   font-size: 1.18rem;
@@ -1016,7 +1016,7 @@
   gap: 24px;
   margin-block: 56px 23px;
 }
-.sourceHeading h3 {
+.sourceHeading h2 {
   font-size: clamp(1.5rem, 2.8vw, 2.1rem);
 }
 .sourceHeading > p {
@@ -1229,7 +1229,7 @@
 .trackTags span { padding:3px 7px; background:#1a2b4e; border:1px solid #3b537b; color:#cad7f2; border-radius:6px; font-size:.67rem; }
 .moreListings { display:block; margin:22px auto 0; padding:11px 22px; border-radius:999px; border:1px solid #8b99ba; background:#132343; color:#f59e42; font-weight:740; cursor:pointer; }
 .safetyCard { display:flex; align-items:flex-start; flex-wrap:wrap; gap:12px 24px; background:#0c1735; border:1px solid var(--border); border-radius:14px; padding:16px 20px; margin-top:24px; color:var(--muted); }
-.safetyCard h4 { color:var(--white); font-size:.95rem; font-weight:750; margin-top:2px; }
+.safetyCard h3 { color:var(--white); font-size:.95rem; font-weight:750; margin-top:2px; }
 .safetyCard ul { list-style:disc; padding-left:1em; font-size:.8rem; line-height:1.6; }
 @media(max-width:580px) { .trackControls { flex-direction:column; align-items:stretch; gap:3px; } .trackControls > label:first-child { flex: none; max-width:none; } }
 

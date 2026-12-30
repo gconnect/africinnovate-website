@@ -23,7 +23,7 @@ export default function RootLayout({
       <body>
         <ModalProvider>
           <AppHeader initialNow={Date.now()} />
-          <main id="main-content">{children}</main>
+          <main id="main-content" tabIndex={-1}>{children}</main>
           <AppFooter />
           <FormModal />
           <MotionDirector />

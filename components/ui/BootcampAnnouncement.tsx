@@ -24,7 +24,7 @@ export function BootcampAnnouncement({ initialNow }: { initialNow?: number }) {
   if (!intake || current === null || dismissed === intake.id) return null
   const registrationOpen = registrationIsOpen(intake, current)
   return (
-    <div className="afr-announcement" aria-label="Upcoming training announcement">
+    <div role="region" className="afr-announcement" aria-label="Upcoming training announcement">
       <div className="afr-shell afr-announcement-inner">
         <span className="afr-announcement-badge">{registrationOpen ? 'Now enrolling' : 'Upcoming intake'}</span>
         <div className="afr-announcement-details">

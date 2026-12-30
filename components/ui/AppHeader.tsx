@@ -81,8 +81,12 @@ export default function AppHeader({ initialNow }: { initialNow?: number }) {
   const current = (href: string) => activeRoute === href ? (normalizedPath === href ? 'page' : 'location') : undefined
   return (
     <>
+      <a className="afr-skip" href="#main-content">Skip to content</a>
       <BootcampAnnouncement initialNow={initialNow} />
-      <header className={scrolled ? 'afr-header afr-header-scrolled' : 'afr-header'} ref={navRef}>
+      <header className={scrolled ? 'afr-header afr-header-scrolled' : 'afr-header'} ref={navRef}
+        onBlur={event => {
+          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close()
+        }}>
         <div className="afr-shell afr-nav">
           <Link href="/" className="afr-logo" aria-label="AfricInnovate home" aria-current={current('/')} onClick={close}>
             <Image src="/svg-icons/Africinnovate.svg" alt="" width={42} height={25} />
@@ -102,7 +106,10 @@ export default function AppHeader({ initialNow }: { initialNow?: number }) {
               const expanded = openGroup === group.id
               const active = group.links.some(([, href]) => activeRoute === href)
               return (
-                <div key={group.id} className="afr-navgroup">
+                <div key={group.id} className="afr-navgroup"
+                  onBlur={event => {
+                    if (expanded && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpenGroup(null)
+                  }}>
                   <button type="button"
                     className={active ? 'afr-navgroup-trigger afr-navgroup-active' : 'afr-navgroup-trigger'}
                     aria-expanded={expanded}
