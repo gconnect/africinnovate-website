@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import AppHeader from '@/components/ui/AppHeader'
 import AppFooter from '@/components/ui/AppFooter'
 import FormModal from '@/components/FormModal'
+import MotionDirector from '@/components/ui/MotionDirector'
 import './globals.css'
 import { ModalProvider } from '@/contexts/ModalProvider'
 export const metadata: Metadata = {
@@ -25,6 +26,7 @@ export default function RootLayout({
           <main id="main-content">{children}</main>
           <AppFooter />
           <FormModal />
+          <MotionDirector />
         </ModalProvider>
       </body>
     </html>

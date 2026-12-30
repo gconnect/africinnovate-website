@@ -4,6 +4,7 @@ import AppFooter from '@/components/ui/AppFooter'
 import { ModalProvider } from '@/contexts/ModalProvider'
 import '../app/globals.css'
 import FormModal from '@/components/FormModal'
+import MotionDirector from '@/components/ui/MotionDirector'
 export default function PageApp({ Component, pageProps }: AppProps) {
   return (
     <ModalProvider>
@@ -13,6 +14,7 @@ export default function PageApp({ Component, pageProps }: AppProps) {
       </main>
       <AppFooter />
       <FormModal />
+      <MotionDirector />
     </ModalProvider>
   )
 }

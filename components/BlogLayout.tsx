@@ -1,19 +1,13 @@
-import PostCard from '@/components/ui/PostCard'
 import SubstackShowcase from '@/components/SubstackShowcase'
 import { PostType } from '@/interfaces'
 export default function BlogLayout({
   title,
   subTitle,
-  data,
 }: {
   title: string
   subTitle?: boolean
   data: PostType[]
 }) {
-  const posts = (data || [])
-    .filter((x) => x.fields?.title && x.fields?.slug)
-    .sort((a, b) => Date.parse(b.sys.createdAt) - Date.parse(a.sys.createdAt))
-  const visible = subTitle ? posts : posts.slice(0, 3)
   return (
     <section className="afr-shell afr-section">
       <div className={subTitle ? "afr-section-heading afr-blog-page-heading" : "afr-section-heading"}>
@@ -36,21 +30,6 @@ export default function BlogLayout({
         )}
       </div>
       <SubstackShowcase full={subTitle} />
-      {visible.length > 0 && (
-        <>
-          <div className="afr-substack-heading afr-archive-heading">
-            <div>
-              <p className="afr-kicker">On the AfricInnovate website</p>
-              <h2>From our article archive.</h2>
-            </div>
-          </div>
-          <div className="afr-grid afr-grid-three afr-steps">
-            {visible.map((post) => (
-              <PostCard post={post} textLimit={160} key={post.sys.id} />
-            ))}
-          </div>
-        </>
-      )}
     </section>
   )
 }

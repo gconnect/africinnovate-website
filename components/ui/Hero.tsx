@@ -48,6 +48,34 @@ export default function Hero() {
   }, [paused])
   return (
     <section className="afr-home-hero afr-enter">
+      <svg className="afr-hero-motion-art" viewBox="0 0 1440 610" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="afr-motion-halo">
+            <stop stopColor="#1463cc" stopOpacity=".20" />
+            <stop offset="1" stopColor="#1463cc" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="afr-motion-route">
+            <stop stopColor="#ffbe0b" stopOpacity=".12" />
+            <stop offset=".58" stopColor="#ffbe0b" stopOpacity=".48" />
+            <stop offset="1" stopColor="#759aff" stopOpacity=".13" />
+          </linearGradient>
+        </defs>
+        <ellipse cx="1240" cy="155" rx="340" ry="245" fill="url(#afr-motion-halo)" />
+        <ellipse cx="160" cy="350" rx="320" ry="245" fill="url(#afr-motion-halo)" />
+        <g className="afr-motion-route-lines">
+          <path d="M-42 365H90L143 312H228L270 270H316 M-30 450H70L121 399H170L233 336" stroke="url(#afr-motion-route)" strokeWidth="1.3" pathLength="1" />
+          <path d="M1170 72H1257L1305 120H1415L1470 175 M1121 202H1224L1294 272H1371L1440 341 M1190 345H1302L1350 393H1460" stroke="url(#afr-motion-route)" strokeWidth="1.3" pathLength="1" />
+          <path d="M82 85V156L131 205V245 M1328 37V62L1370 104" stroke="#4c78c9" strokeOpacity=".28" strokeWidth="1" pathLength="1" />
+        </g>
+        <g className="afr-motion-route-nodes" stroke="#ffbe0b" strokeWidth="1.4">
+          <circle cx="90" cy="365" r="4" /><circle cx="228" cy="312" r="3" />
+          <circle cx="170" cy="399" r="3" /><circle cx="131" cy="205" r="4" />
+          <circle cx="1257" cy="72" r="4" /><circle cx="1294" cy="272" r="4" /><circle cx="1350" cy="393" r="3" />
+        </g>
+        <g className="afr-motion-orbits" stroke="#3a65a9" strokeOpacity=".22" strokeWidth="1">
+          <circle cx="144" cy="314" r="132" strokeDasharray="3 8" /><circle cx="1320" cy="220" r="155" strokeDasharray="3 8" />
+        </g>
+      </svg>
       <div className="afr-shell afr-center-hero">
         <h1>
           Innovation fueled by the
