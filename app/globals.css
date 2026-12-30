@@ -2000,14 +2000,20 @@ button {
 .afr-home-community-photo { min-height: 0; aspect-ratio: 1402 / 1122; }
 .afr-home-community-photo img { object-fit: contain; }
 
-/* Larger borderless workspace hero: give the supplied artwork the dominant column. */
-.afr-hero.afr-workspace-hero { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: clamp(.75rem, 2vw, 1.7rem); padding-block: clamp(2.2rem, 4.5vw, 4.2rem); }
-.afr-workspace-hero h1 { font-size: clamp(2.5rem, 4.65vw, 4.2rem); }
-.afr-workspace-hero-art { width: 100%; }
+/* Balanced workspace hero: artwork and copy each own half of the grid.
+   Crop only the artwork's internal navy padding, never overlap the text. */
+.afr-hero.afr-workspace-hero {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.4rem, 3vw, 2.5rem);
+  padding-block: clamp(2.1rem, 4.1vw, 3.5rem);
+}
+.afr-workspace-hero > :first-child { position: relative; z-index: 1; min-width: 0; }
+.afr-workspace-hero h1 { font-size: clamp(2.55rem, 4.15vw, 3.8rem); }
+.afr-workspace-hero-art { width: 100%; max-width: 100%; min-width: 0; margin: 0; justify-self: center; }
 .afr-workspace-hero-art img { -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent); mask-composite: intersect; }
-@media(max-width: 740px) {
-  .afr-hero.afr-workspace-hero { grid-template-columns: minmax(0, 1fr); gap: .8rem; padding-block: 2.6rem; }
-  .afr-workspace-hero-art { width: 100%; max-width: 580px; }
+@media(max-width: 900px) {
+  .afr-hero.afr-workspace-hero { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; padding-block: 2.6rem; }
+  .afr-workspace-hero-art { max-width: 580px; }
   .afr-workspace-hero h1 { font-size: clamp(2.4rem, 7.7vw, 3.8rem); }
 }
 .afr-workspace-price { border-left: 3px solid var(--afr-gold); padding: .35rem 0 .4rem 1rem; margin: 0 0 1.5rem; }
@@ -2015,20 +2021,6 @@ button {
 .afr-workspace-price strong { color: var(--afr-gold); font-size: 1.8rem; font-weight: 750; line-height: 1.2; }
 .afr-workspace-price span { color: var(--afr-muted); font-size: .98rem; line-height: 1.5; display: block; }
 
-/* Workspace artwork is dominant, with a larger full-bleed subject on desktop. */
-@media(min-width: 1000px) {
-  .afr-hero.afr-workspace-hero {
-    grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr);
-    gap: .8rem;
-    padding-block: clamp(1.3rem, 2.8vw, 2.6rem);
-  }
-  .afr-workspace-hero > :first-child { position: relative; z-index: 1; min-width: 0; }
-  .afr-workspace-hero h1 { font-size: clamp(2.7rem, 4.15vw, 3.8rem); }
-  .afr-workspace-hero-art { width: calc(100% + 1.5rem); margin-inline-start: -1.5rem; max-width: none; }
-}
-@media(min-width: 1300px) {
-  .afr-workspace-hero-art { width: calc(100% + 3.75rem); margin-inline-start: -2.25rem; }
-}
 .afr-about-owner-photo { aspect-ratio: 3 / 2; }
 .afr-about-owner-photo img { object-fit: contain; object-position: center; }
 

@@ -46,7 +46,7 @@ export default function Workspace() {
             alt="Illustrative workspace artwork featuring two AfricInnovate community members at laptops with a golden orbit."
             width={1071}
             height={852}
-            sizes="(max-width:800px) 100vw, 58vw"
+            sizes="(max-width:900px) 100vw, (max-width:1240px) 50vw, 585px"
             priority
           />
         </div>
