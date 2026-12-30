@@ -107,7 +107,7 @@ const questions = [
 
 function NetworkGraphic() {
   return (
-    <div className={styles.network}>
+    <div className={styles.network} data-afr-scene="network">
       <div className={styles.networkHeader}>
         <span>
           <span className={styles.statusDot} /> LEARNING BY BUILDING
@@ -142,29 +142,30 @@ function NetworkGraphic() {
             strokeDasharray="3 8"
           />
         </g>
-        <g fill="none" stroke="#72a9f5" strokeWidth="2" strokeLinecap="round">
-          <path d="M280 194L150 112M280 194L410 112M280 194L112 279M280 194L448 279" />
-        </g>
         {[
           [150, 112],
           [410, 112],
           [112, 279],
           [448, 279],
-        ].map(([x, y]) => (
-          <g key={`${x}-${y}`} transform={`translate(${x} ${y})`}>
-            <path
-              d="M0 -29L35 -8V31L0 52L-35 31V-8Z"
-              fill="url(#block-face)"
-              stroke="#6a9fe3"
-              strokeWidth="1.5"
-            />
-            <path
-              d="M0 -29L35 -8L0 12L-35 -8ZM0 12V52"
-              fill="none"
-              stroke="#a6c8fc"
-              strokeWidth="1.2"
-            />
-            <circle cx="0" cy="-8" r="4" fill="#ffbc27" />
+        ].map(([x, y], index) => (
+          <g key={x} style={{ animationDelay: `${index * 155}ms` }}>
+            <path d={`M280 194L${x} ${y}`} stroke="#72a9f5" strokeWidth="2" />
+            <path className={styles.transmission} pathLength="1" d={`M280 194L${x} ${y}`} stroke="#ffbe0b" strokeWidth="3" strokeLinecap="round" />
+            <g transform={`translate(${x} ${y})`} className={styles.peer}>
+              <path
+                d="M0 -29L35 -8V31L0 52L-35 31V-8Z"
+                fill="url(#block-face)"
+                stroke="#6a9fe3"
+                strokeWidth="1.5"
+              />
+              <path
+                d="M0 -29L35 -8L0 12L-35 -8ZM0 12V52"
+                fill="none"
+                stroke="#a6c8fc"
+                strokeWidth="1.2"
+              />
+              <circle cx="0" cy="-8" r="4" fill="#ffbc27" />
+            </g>
           </g>
         ))}
         <g transform="translate(280 194)">

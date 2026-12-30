@@ -48,8 +48,12 @@ export default function TrainingContent({ initialNow }: { initialNow: number }) 
             <Link className="afr-textlink" href="/training/children-bootcamp">Children &amp; Teens Bootcamp ↗</Link>
           </div>
         </div>
-        <div className="afr-training-hero-art">
+        <div className="afr-training-hero-art" data-afr-scene="training">
           <Image src="/Images/training-hero-glory.webp" alt="AfricInnovate learners working on laptops, surrounded by coding, design, AI, data and digital marketing badges" width={1351} height={1164} priority sizes="(max-width: 740px) 90vw, (max-width: 1000px) 43vw, 465px" />
+          {/* Follow the baked-in light trail without modifying the photograph. */}
+          <svg className="afr-training-trace" viewBox="0 0 440 379" fill="none" aria-hidden="true" focusable="false">
+            <path pathLength="1" d="M43 298 C-8 339 183 350 278 336 S425 301 390 286" />
+          </svg>
         </div>
       </section>
       {intake && current !== null && (

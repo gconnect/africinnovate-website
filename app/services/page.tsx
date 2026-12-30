@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 }
 function SoftwareDeliveryGraphic() {
   return (
-    <figure className="afr-delivery-graphic" aria-label="Illustrative software delivery workflow, from design and coding through testing and deployment">
+    <figure data-afr-scene="delivery" className="afr-delivery-graphic" aria-label="Illustrative software delivery workflow, from design and coding through testing and deployment">
       <svg viewBox="0 0 640 430" role="img" aria-labelledby="delivery-graphic-title delivery-graphic-description" xmlns="http://www.w3.org/2000/svg">
         <title id="delivery-graphic-title">From an idea to a working web and mobile product</title>
         <desc id="delivery-graphic-description">A wireframe, editable code and a finished interface connect to a successful testing and deployment workflow. This is an illustration, not a client project.</desc>
@@ -39,8 +39,8 @@ function SoftwareDeliveryGraphic() {
           <circle cx="237" cy="56" r="3.6" fill="#ffbe0b"/><circle cx="250" cy="56" r="3.6" fill="#88a0c7"/><circle cx="263" cy="56" r="3.6" fill="#88a0c7"/>
           <rect x="311" y="50" width="180" height="12" rx="6" fill="#0a1636" stroke="#3e5d8b"/>
           <rect x="236" y="88" width="120" height="194" rx="9" fill="#091630" stroke="#405a83"/>
-          <path d="M251 112H273M258 127H331M258 141H307M272 155H339M272 169H315M258 183H327M251 197H289M258 212H335M258 226H310M251 242H279" stroke="#739ccc" strokeWidth="4" strokeLinecap="round"/>
-          <path d="M258 127H278M272 155H288M251 197H266M258 226H281" stroke="#ffbe0b" strokeWidth="4" strokeLinecap="round"/>
+          <path className="afr-ink-code" pathLength="1" d="M251 112H273M258 127H331M258 141H307M272 155H339M272 169H315M258 183H327M251 197H289M258 212H335M258 226H310M251 242H279" stroke="#739ccc" strokeWidth="4" strokeLinecap="round"/>
+          <path className="afr-ink-code" pathLength="1" d="M258 127H278M272 155H288M251 197H266M258 226H281" stroke="#ffbe0b" strokeWidth="4" strokeLinecap="round"/>
           <rect x="370" y="88" width="216" height="194" rx="9" fill="url(#delivery-screen)" stroke="#47709f"/>
           <rect x="382" y="100" width="192" height="22" rx="4" fill="#122747"/>
           <rect x="389" y="106" width="31" height="7" rx="3.5" fill="#ffbe0b"/>
@@ -51,7 +51,7 @@ function SoftwareDeliveryGraphic() {
           <rect x="392" y="165" width="65" height="4" rx="2" fill="#83a3d1"/>
           <rect x="392" y="179" width="47" height="13" rx="6" fill="#ffbe0b"/>
           <rect x="506" y="131" width="68" height="71" rx="7" fill="#0f2752"/>
-          <path d="M518 185L530 166L541 175L556 150L564 155" stroke="#78b8ff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+          <path className="afr-ink-chart" pathLength="1" d="M518 185L530 166L541 175L556 150L564 155" stroke="#78b8ff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
           <rect x="382" y="210" width="59" height="57" rx="6" fill="#1d365f"/>
           <rect x="448" y="210" width="59" height="57" rx="6" fill="#1d365f"/>
           <rect x="514" y="210" width="60" height="57" rx="6" fill="#1d365f"/>
@@ -60,7 +60,7 @@ function SoftwareDeliveryGraphic() {
         <g className="afr-delivery-stage afr-delivery-stage-test">
           <rect x="59" y="240" width="183" height="77" rx="12" fill="#102449" stroke="#6a92c7" strokeWidth="1.4"/>
           <circle cx="87" cy="278" r="15" fill="#1b3d64" stroke="#8cbcff"/>
-          <path d="M80 278L85 283L94 273" fill="none" stroke="#d2e9ff" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round"/>
+          <path className="afr-ink-test" pathLength="1" d="M80 278L85 283L94 273" fill="none" stroke="#d2e9ff" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round"/>
           <path d="M111 265H227M111 278H204M111 291H218" stroke="#91b1da" strokeWidth="4" strokeLinecap="round"/>
         </g>
         <g className="afr-delivery-stage afr-delivery-stage-deploy">
@@ -73,12 +73,12 @@ function SoftwareDeliveryGraphic() {
           <rect x="498" y="291" width="66" height="14" rx="7" fill="#ffbe0b"/>
           <circle cx="532" cy="323" r="2.5" fill="#8ba5c6"/>
           <circle className="afr-delivery-check" cx="582" cy="183" r="21" fill="#ffbe0b" stroke="#fff0bb" strokeWidth="2"/>
-          <path d="M572 183L579 190L591 176" fill="none" stroke="#000024" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round"/>
+          <path className="afr-ink-done" pathLength="1" d="M572 183L579 190L591 176" fill="none" stroke="#000024" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round"/>
         </g>
         <path d="M90 365H550" stroke="#5477a8" strokeWidth="2"/>
-        <path className="afr-delivery-progress" d="M90 365H550" stroke="#ffbe0b" strokeWidth="2.5"/>
+        <path className="afr-delivery-progress" pathLength="1" d="M90 365H550" stroke="#ffbe0b" strokeWidth="2.5"/>
         {[['Design',90],['Build',243],['Test',397],['Deploy',550]].map(([name,x],i)=>(
-          <g key={name} className="afr-delivery-milestone">
+          <g key={name} className="afr-delivery-milestone" style={{ animationDelay: `${200 + i * 480}ms` }}>
             <circle cx={x} cy="365" r="7" fill={i===3?'#ffbe0b':'#112c55'} stroke="#ffbe0b" strokeWidth="1.8"/>
             <text x={x} y="394" fill="#e2e9fa" textAnchor="middle" fontSize="15" fontWeight="600">{name}</text>
           </g>

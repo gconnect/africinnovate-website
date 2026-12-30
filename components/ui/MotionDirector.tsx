@@ -39,7 +39,7 @@ export default function MotionDirector() {
         intersections?.unobserve(element)
         pending.delete(element)
       })
-      const observe = (element: HTMLElement, kind: 'hero' | 'visual' | 'reveal' | 'card', order = 0) => {
+      const observe = (element: HTMLElement, kind: 'hero' | 'visual' | 'scene' | 'reveal' | 'card', order = 0) => {
         if (seen.has(element) || element.closest('[hidden], [aria-hidden="true"], [role="dialog"]')) return
         seen.add(element)
         element.dataset.afrMotionKind = kind
@@ -48,15 +48,17 @@ export default function MotionDirector() {
         intersections?.observe(element)
       }
       main.querySelectorAll<HTMLElement>('section').forEach(section => {
-        const hero = section.matches('.afr-home-hero,.afr-page-hero,.afr-page-intro,.afr-training-hero,.afr-partners-hero,.afr-careers-hero,[class*="_hero__"]')
+        const hero = section.matches('.afr-page-hero,.afr-page-intro,.afr-training-hero,.afr-partners-hero,.afr-careers-hero,[class*="_hero__"]')
           && Boolean(section.querySelector('h1'))
+        // Artwork can sit below the fold on phones. Start only when it enters view.
+        section.querySelectorAll<HTMLElement>(':scope > [data-afr-scene],:scope > div > [data-afr-scene]').forEach(element => observe(element, 'scene'))
         if (hero) {
           section.querySelectorAll<HTMLElement>('h1,.afr-lead,.afr-actions,[class*="_heroCopy__"],[class*="_actions__"]').forEach((element, index) => {
             // Nested action clusters should move as one, not compound transforms.
             if (!element.parentElement?.closest('[data-afr-motion-kind="hero"]')) observe(element, 'hero', index)
           })
-          section.querySelectorAll<HTMLElement>('.afr-hero-image,.afr-img,.afr-about-photo,.afr-training-hero-art,.afr-partners-photo,.afr-careers-photo,.afr-child-hero-photo,[class*="_network__"],[class*="_heroVisual__"],[class*="_heroArt__"]').forEach(element => observe(element, 'visual', 2))
-          section.querySelectorAll<HTMLElement>('.afr-hero-metrics > div').forEach((element, index) => observe(element, 'card', index))
+          section.querySelectorAll<HTMLElement>('.afr-hero-image,.afr-img,.afr-about-photo,.afr-partners-photo,.afr-careers-photo,.afr-child-hero-photo,[class*="_heroVisual__"],[class*="_heroArt__"]').forEach(element => observe(element, 'visual', 2))
+
         }
         section.querySelectorAll<HTMLElement>(':scope > h2,:scope > header,:scope > .afr-section-heading,:scope > .afr-training-heading,:scope > [class*="_sectionHeading__"]').forEach(element => observe(element, 'reveal'))
       })

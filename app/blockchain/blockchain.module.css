@@ -633,11 +633,28 @@
 .page :is(section[id]) {
   scroll-margin-top: 96px;
 }
-.heroContent {
-  animation: enter-hub 0.58s ease-out both;
+.transmission { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .network[data-afr-motion-visible] .transmission {
+    stroke-dasharray: .2 1;
+    animation: transmit 1.1s ease-in-out backwards;
+    animation-delay: inherit;
+  }
+  .network[data-afr-motion-visible] .peer {
+    animation: receive 1.45s var(--afr-ease-out) backwards;
+    animation-delay: inherit;
+  }
 }
-.network {
-  animation: enter-hub 0.7s 0.08s ease-out both;
+@keyframes transmit {
+  from { stroke-dashoffset: .2; opacity: 0; }
+  42%, 80% { opacity: 1; }
+  to { stroke-dashoffset: -1; opacity: 0; }
+}
+@keyframes receive {
+  0%, 42% { opacity: .65; }
+  64% { opacity: 1; }
+  80% { translate: 0 -4px; }
+  100% { translate: none; }
 }
 .pathway,
 .milestones article,
@@ -659,16 +676,7 @@
     border-color: rgba(255, 191, 40, 0.45);
   }
 }
-@keyframes enter-hub {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
+
 .milestones {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
