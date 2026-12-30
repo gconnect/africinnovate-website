@@ -60,7 +60,7 @@ export default function AboutSection() {
       <section className="afr-shell afr-section afr-split" id="more-than-a-place-to-learn">
         <div className="afr-img afr-home-community-photo">
           <Image
-            src="/Images/community-2026/home-community-experience-ai.webp"
+            src="/Images/community-2026/home-community-experience-ai-clean.webp"
             alt="Community members and a young learner taking part in a hands-on activity at AfricInnovate, in a Women Tech Makers Eket image."
             fill
             sizes="(max-width: 800px) 100vw, 45vw"
