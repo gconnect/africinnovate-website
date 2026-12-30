@@ -43,7 +43,7 @@ export default function MotionDirector() {
         if (seen.has(element) || element.closest('[hidden], [aria-hidden="true"], [role="dialog"]')) return
         seen.add(element)
         element.dataset.afrMotionKind = kind
-        element.style.setProperty('--afr-motion-delay', `${Math.min(order, 3) * 55}ms`)
+        element.style.setProperty('--afr-motion-order', String(Math.min(order, 3)))
         pending.add(element)
         intersections?.observe(element)
       }
@@ -83,7 +83,7 @@ export default function MotionDirector() {
       main.querySelectorAll<HTMLElement>('[data-afr-motion-kind]').forEach(element => {
         delete element.dataset.afrMotionKind
         delete element.dataset.afrMotionVisible
-        element.style.removeProperty('--afr-motion-delay')
+        element.style.removeProperty('--afr-motion-order')
       })
       seen = new WeakSet()
       pending.clear()
@@ -97,12 +97,18 @@ export default function MotionDirector() {
         entries.forEach(entry => {
           if (!entry.isIntersecting) return
           const element = entry.target as HTMLElement
-          element.dataset.afrMotionVisible = 'true'
+          // Never animate a control into place after keyboard focus has reached it.
+          if (!element.matches(':focus-within')) element.dataset.afrMotionVisible = 'true'
           intersections?.unobserve(element)
           pending.delete(element)
         })
       }, { rootMargin: '0px 0px -5% 0px', threshold: 0.04 })
-      mutations = new MutationObserver(scheduleScan)
+      // A rotating word changes neither the reveal targets nor the page structure.
+      mutations = new MutationObserver(records => {
+        if (records.some(({ target }) =>
+          !(target instanceof Element && target.closest('.afr-rotator'))
+        )) scheduleScan()
+      })
       mutations.observe(main, { childList: true, subtree: true })
       window.addEventListener('scroll', scheduleProgress, { passive: true })
       window.addEventListener('resize', scheduleProgress, { passive: true })
