@@ -1,131 +1,148 @@
-// components/Navbar.js
 'use client'
 import Link from 'next/link'
-import { useState } from 'react'
-import Button from './Button'
+import Image from 'next/image'
+import { useState, useEffect, useRef } from 'react'
+import { usePathname } from 'next/navigation'
+import { FiExternalLink } from 'react-icons/fi'
 import { useModalContext } from '@/contexts/ModalProvider'
+import { BootcampAnnouncement } from './BootcampAnnouncement'
+import { activeNavigationRoute, normalizedRoute, headerCta } from '@/lib/navRoutes'
+import { CHILDREN_BOOTCAMP, WORKSPACE_BOOKING } from '@/lib/siteContent'
 
-const AppHeader = () => {
-  const { toggleModal } = useModalContext()
+const groups = [
+  { id: 'learn', label: 'Learn', links: [
+    ['Training', '/training'],
+    ['Children & Teens Bootcamp', '/training/children-bootcamp'],
+    ['Blockchain', '/blockchain'],
+  ] },
+  { id: 'work', label: 'Company', links: [
+    ['Services', '/services'],
+    ['Workspace', '/workspace'],
+    ['Partners', '/partnerships'],
+    ['Careers', '/careers'],
+  ] },
+  { id: 'community', label: 'Community', links: [
+    ['Events', '/events'],
+    ['Past events', '/past-events'],
+    ['Blog', '/blog'],
+  ] },
+]
 
-  const [menuOpen, setMenuOpen] = useState(false)
-
-  const toggleMenu = () => {
-    setMenuOpen(!menuOpen)
+export default function AppHeader({ initialNow }: { initialNow?: number }) {
+  const [open, setOpen] = useState(false)
+  const [openGroup, setOpenGroup] = useState<string | null>(null)
+  const [scrolled, setScrolled] = useState(false)
+  const pathname = usePathname()
+  const [currentPath, setCurrentPath] = useState(pathname || '')
+  const activeRoute = currentPath ? activeNavigationRoute(currentPath) : null
+  const normalizedPath = normalizedRoute(currentPath)
+  const cta = headerCta(activeRoute)
+  const navRef = useRef<HTMLElement>(null)
+  const menuRef = useRef<HTMLButtonElement>(null)
+  const groupButtons = useRef<Record<string, HTMLButtonElement | null>>({})
+  const { toggleModal, setCourseHandler } = useModalContext()
+  const close = () => { setOpen(false); setOpenGroup(null) }
+  useEffect(() => {
+    setCurrentPath(window.location.pathname)
+    close()
+  }, [pathname])
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      if (openGroup) {
+        setOpenGroup(null)
+        groupButtons.current[openGroup]?.focus()
+      } else if (open) {
+        setOpen(false)
+        menuRef.current?.focus()
+      }
+    }
+    const outside = (e: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) close()
+    }
+    window.addEventListener('keydown', key)
+    document.addEventListener('pointerdown', outside)
+    return () => {
+      window.removeEventListener('keydown', key)
+      document.removeEventListener('pointerdown', outside)
+    }
+  }, [open, openGroup])
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 50)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  const contact = () => {
+    close()
+    setCourseHandler(undefined)
+    toggleModal()
   }
-
+  const current = (href: string) => activeRoute === href ? (normalizedPath === href ? 'page' : 'location') : undefined
   return (
-    <nav className=" bg-[#000024] flex justify-around  md:shrink-0  max-md:contents">
-      <div className="w-[100vw] h-20 border-b-[0.5px] border-b-[#9a8888] bg-[#000024] flex items-center justify-around">
-        <div className="flex ">
-          <svg
-            width={46}
-            height={24}
-            viewBox="0 0 46 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M1.79985 19.247L20.5367 0.512096L21.6905 5.26503L2.9536 23.9999L1.79985 19.247Z"
-              fill="white"
-            />
-            <path
-              d="M12.7591 19.247L31.496 0.512096L32.6497 5.26503L13.9128 23.9999L12.7591 19.247Z"
-              fill="#FFA900"
-            />
-            <path
-              d="M23.7183 19.247L42.4552 0.512096L43.609 5.26503L24.8721 23.9999L23.7183 19.247Z"
-              fill="white"
-            />
-          </svg>
-          <div className="font-sans text-[1.625rem] font-medium leading-[1.4375rem] hover:text-[#FFBE0B]">
-            <Link href="/"> Africinnovate </Link>
-          </div>
-        </div>
-
-        <div className="inline-flex items-start gap-10  max-md:hidden">
-          <div className="text-lg font-medium leading-6 hover:text-[#FFBE0B]">
-            <Link href="/about">About us</Link>
-          </div>
-          <div className="text-lg font-medium leading-6 hover:text-[#FFBE0B]">
-            <Link href="/training">Training</Link>
-          </div>
-          <div className="text-lg font-medium leading-6 hover:text-[#FFBE0B]">
-            <Link href="/blockchain">Blockchain</Link>
-          </div>
-          <div className="text-lg font-medium leading-6 hover:text-[#FFBE0B]">
-            <Link href="/blog">Blog</Link>
-          </div>
-        </div>
-        <div className="inline-flex items-start mr-6  max-md:hidden">
-          <Button className="w-[200px]" onClick={toggleModal}>
-            Contact Us
-          </Button>
-        </div>
-        {/* Mobile Menu Toggle */}
-        <div className="md:hidden flex items-center">
-          <button onClick={toggleMenu} className="[#d9d9e8] focus:outline-none">
-            {menuOpen ? (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="26"
-                height="36"
-                fill="currentColor"
-                className="bi bi-x"
-                viewBox="0 0 16 16"
-              >
-                <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708" />
-              </svg>
-            ) : (
-              <svg
-                width={30}
-                height={30}
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                {/* SVG for hamburger icon */}
-                <path
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M4 6C4 5.44772 4.44772 5 5 5H25C25.5523 5 26 5.44772 26 6C26 6.55228 25.5523 7 25 7H5C4.44772 7 4 6.55228 4 6ZM4 12C4 11.4477 4.44772 11 5 11H25C25.5523 11 26 11.4477 26 12C26 12.5523 25.5523 13 25 13H5C4.44772 13 4 12.5523 4 12ZM5 17C4.44772 17 4 17.4477 4 18C4 18.5523 4.44772 19 5 19H25C25.5523 19 26 18.5523 26 18C26 17.4477 25.5523 17 25 17H5Z"
-                  fill="white"
-                />
-              </svg>
-            )}
+    <>
+      <BootcampAnnouncement initialNow={initialNow} />
+      <header className={scrolled ? 'afr-header afr-header-scrolled' : 'afr-header'} ref={navRef}>
+        <div className="afr-shell afr-nav">
+          <Link href="/" className="afr-logo" aria-label="AfricInnovate home" aria-current={current('/')} onClick={close}>
+            <Image src="/svg-icons/Africinnovate.svg" alt="" width={42} height={25} />
+            AfricInnovate
+          </Link>
+          <button className="afr-menu" type="button"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-controls="afr-navlinks" aria-expanded={open}
+            ref={menuRef}
+            onClick={() => { if (open) close(); else setOpen(true) }}>
+            {open ? '✕' : '☰'}
           </button>
+          <nav id="afr-navlinks" aria-label="Main navigation"
+            className={open ? 'afr-navlinks afr-open' : 'afr-navlinks'}>
+            <Link href="/about" aria-current={current('/about')} onClick={close}>About</Link>
+            {groups.map(group => {
+              const expanded = openGroup === group.id
+              const active = group.links.some(([, href]) => activeRoute === href)
+              return (
+                <div key={group.id} className="afr-navgroup">
+                  <button type="button"
+                    className={active ? 'afr-navgroup-trigger afr-navgroup-active' : 'afr-navgroup-trigger'}
+                    aria-expanded={expanded}
+                    aria-controls={'afr-navgroup-' + group.id}
+                    ref={node => { groupButtons.current[group.id] = node }}
+                    onClick={() => setOpenGroup(expanded ? null : group.id)}>
+                    {group.label}<svg className="afr-nav-chevron" aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M5 8L10 13L15 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    {active && <span className="sr-only">Current section</span>}
+                  </button>
+                  <div className="afr-navgroup-panel" id={'afr-navgroup-' + group.id} hidden={!expanded}>
+                    {group.links.map(([label, href]) => (
+                      <Link key={href} href={href} aria-current={current(href)} onClick={close}>{label}</Link>
+                    ))}
+                    {group.id === 'work' && <button className="afr-navgroup-contact" type="button" onClick={contact}>Contact us</button>}
+                  </div>
+                </div>
+              )
+            })}
+            <Link href="/opportunities" aria-current={current('/opportunities')} onClick={close}>Jobs &amp; Opportunities</Link>
+            <a className="afr-student-portal" href="https://portal.africinnovate.com/login" target="_blank" rel="noopener noreferrer" onClick={close}>Student Portal <FiExternalLink aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>
+            {'childrenInterest' in cta ? (
+              <button type="button" className="afr-button afr-small afr-nav-cta" onClick={() => {
+                close(); setCourseHandler(CHILDREN_BOOTCAMP); toggleModal()
+              }}>{cta.label}</button>
+            ) : 'workspaceBooking' in cta ? (
+              <button type="button" className="afr-button afr-small afr-nav-cta" onClick={() => {
+                close(); setCourseHandler(WORKSPACE_BOOKING); toggleModal()
+              }}>{cta.label}</button>
+            ) : 'contactEnquiry' in cta ? (
+              <button type="button" className="afr-button afr-small afr-nav-cta" onClick={() => {
+                close(); setCourseHandler(cta.contactEnquiry); toggleModal()
+              }}>{cta.label}</button>
+            ) : cta.href.startsWith('/') ? (
+              <Link className="afr-button afr-small afr-nav-cta" href={cta.href} onClick={close}>{cta.label}</Link>
+            ) : (
+              <a className="afr-button afr-small afr-nav-cta" href={cta.href} target={cta.newTab ? "_blank" : undefined} rel={cta.newTab ? "noopener noreferrer" : undefined} onClick={close}>{cta.label}</a>
+            )}
+          </nav>
         </div>
-      </div>
-
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div
-          className={` bg-[#000024] md:hidden max-md:absolute max-md:h-[100%] max-md:w-[100%] max-md:z-[30] max-md:justify-center max-md:gap-[50px] text-[#d9d9e8] flex flex-col items-center transition-all duration-500 ${
-            menuOpen
-              ? 'clip-path-[polygon(0 0, 100% 0, 100% 100%, 0 80%)]'
-              : 'clip-path-[polygon(0 0, 100% 0, 100% 100%, 0 0)]'
-          }`}
-        >
-          <div className="text-lg font-medium leading-6 my-4">
-            <Link href="/about">About us</Link>
-          </div>
-          <div className="text-lg font-medium leading-6 my-4">
-            <Link href="/training">Training</Link>
-          </div>
-          <div className="text-lg font-medium leading-6 my-4">
-            <Link href="/blockchain">Blockchain</Link>
-          </div>
-          <div className="text-lg font-medium leading-6 my-4">
-            <Link href="/blog">Blog</Link>
-          </div>
-          <div className="inline-flex items-start mr-6  ">
-            <Button className="w-[200px]" onClick={toggleModal}>
-              Contact Us
-            </Button>
-          </div>
-        </div>
-      )}
-    </nav>
+      </header>
+    </>
   )
 }
-
-export default AppHeader

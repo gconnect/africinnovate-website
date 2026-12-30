@@ -1,71 +1,56 @@
-'use client'
-
-import { getBlogPosts } from '@/lib/utils'
-import FeaturedBlog from '@/components/ui/FeaturedBlog'
 import PostCard from '@/components/ui/PostCard'
+import SubstackShowcase from '@/components/SubstackShowcase'
 import { PostType } from '@/interfaces'
-import Head from 'next/head'
-interface BlogPageProps {
-  data: PostType[]
+export default function BlogLayout({
+  title,
+  subTitle,
+  data,
+}: {
   title: string
   subTitle?: boolean
-}
-
-const BlogLayout = ({ title, subTitle, data }: BlogPageProps) => {
+  data: PostType[]
+}) {
+  const posts = (data || [])
+    .filter((x) => x.fields?.title && x.fields?.slug)
+    .sort((a, b) => Date.parse(b.sys.createdAt) - Date.parse(a.sys.createdAt))
+  const visible = subTitle ? posts : posts.slice(0, 3)
   return (
-    <div className="flex flex-col items-center justify-center mt-[50px]">
-        <Head>
-          <meta name="google-adsense-account" content="ca-pub-9738664936744628"/>
-        </Head> 
-      <div
-        className="text-center max-md:text-start max-md:text-[25px]text-[#d9d9e8] text-5xl font-extrabold font-['Raleway'] leading-[96px] max-md:leading-3"
-        data-aos="zoom-in"
-      >
-        {title}
-      </div>
-      {subTitle && (
-        <div
-          className="Sans'] w-[645px] text-[#d9d9e8] text-center font-['DM text-lg font-medium leading-6 mt-[23px] "
-          data-aos="zoom-in"
-          data-aos-duration="1000"
-          data-aos-delay="500"
-        >
-          Get latest tech trends
+    <section className="afr-shell afr-section">
+      <div className={subTitle ? "afr-section-heading afr-blog-page-heading" : "afr-section-heading"}>
+        <div>
+          <p className="afr-kicker">Ideas & updates</p>
+          {subTitle ? (
+            <h1>
+              {title}
+              <span>.</span>
+            </h1>
+          ) : (
+            <h2>{title}</h2>
+          )}
         </div>
-      )}
-
-      <div className="mt-[2%] flex justify-center items-center flex-col">
-        <FeaturedBlog textLimit={400} post={data[0].fields} />
-        <div className="max-md:mt-[20rem] flex items-center max-md:flex-col flex-col max-md:justify-center mt-[15%]">
-          <div
-            className="max-md:text-[26px] text-[40px] font-bold font-['Raleway'] leading-[48px] mb-10"
-            data-aos="zoom-in"
-          >
-            Recent Blogs
-          </div>
-          <div className="mt-7 px-6" data-aos="zoom-in">
-            <div className="flex w-full justify-center max-md:grid gap-[100px] px-6">
-              {data &&
-                data.map((item) => (
-                  <PostCard
-                    textLimit={130}
-                    post={item}
-                    key={item.sys.id}
-                  />
-                ))}
+        {!subTitle && (
+          <p>
+            Practical technology insights, stories from our community and updates
+            from AfricInnovate.
+          </p>
+        )}
+      </div>
+      <SubstackShowcase full={subTitle} />
+      {visible.length > 0 && (
+        <>
+          <div className="afr-substack-heading afr-archive-heading">
+            <div>
+              <p className="afr-kicker">On the AfricInnovate website</p>
+              <h2>From our article archive.</h2>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
+          <div className="afr-grid afr-grid-three afr-steps">
+            {visible.map((post) => (
+              <PostCard post={post} textLimit={160} key={post.sys.id} />
+            ))}
+          </div>
+        </>
+      )}
+    </section>
   )
-}
-
-export default BlogLayout
-
-export async function getServerSideProps() {
-  const data = await getBlogPosts()
-
-  // Return the data as props
-  return { props: { data } }
 }

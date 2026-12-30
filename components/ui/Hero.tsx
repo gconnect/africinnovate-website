@@ -1,107 +1,104 @@
 'use client'
-import { useState, useEffect } from 'react'
-import { DISCORD_INVITE, HERO_TEXTS } from '@/lib/utils'
-import Button from './Button'
-import CountUpAnimation from '@/components/CountUpAnimation'
-
-const Hero = () => {
-  const [currentTextIndex, setCurrentTextIndex] = useState<number>(0)
-
-  const currentText = HERO_TEXTS[currentTextIndex]
-
-  const joinCommunity = () => {
-    window.open(DISCORD_INVITE, '_blank')
-  }
-
+import { useEffect, useState } from 'react'
+import Link from 'next/link'
+const roles = [
+  'Developers',
+  'Designers',
+  'DevOps engineers',
+  'Data analysts',
+  'Dreamers',
+  'Doers',
+  'Builders',
+  'Founders',
+  'AI Engineers',
+  'Cyber Security Engineers',
+  'Web3 devs',
+]
+// V10 updated owner-supplied estimates: 1,500+ programme participations, 600+ quarterly bootcamp, 100+ events.
+// Earlier documented figures: 1,150 reported participations, 500 quarterly bootcamp, 34 event editions.
+// 350+ is the conservative workspace lower bound from deduplicated booking records.
+// Participation totals are not unique learners; quarterly bootcamp is a subset, not additive.
+const metrics = [
+  ['1,500+', 'Learners & programme participants'],
+  ['600+', 'Quarterly bootcamp participants'],
+  ['350+', 'Workspace users'],
+  ['100+', 'Events hosted'],
+]
+export default function Hero() {
+  const [role, setRole] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(false)
   useEffect(() => {
-    const intervalId = setInterval(() => {
-      setCurrentTextIndex((prevIndex) => (prevIndex + 1) % HERO_TEXTS.length)
-    }, 1500)
-
-    return () => {
-      clearInterval(intervalId)
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const motion = (e: MediaQueryList | MediaQueryListEvent) => {
+      setReducedMotion(e.matches)
+      setPaused(e.matches)
     }
+    motion(media)
+    media.addEventListener('change', motion)
+    return () => media.removeEventListener('change', motion)
   }, [])
-
+  useEffect(() => {
+    if (paused) return
+    const timer = window.setInterval(
+      () => setRole((i) => (i + 1) % roles.length),
+      4200,
+    )
+    return () => window.clearInterval(timer)
+  }, [paused])
   return (
-    <div className="mt-[100px] max-md:mt-[70px]">
-      <div className="flex items-center justify-center flex-col">
-        <div
-          className="flex w-full items-center justify-center flex-col "
-          data-aos="zoom-in"
+    <section className="afr-home-hero afr-enter">
+      <div className="afr-shell afr-center-hero">
+        <h1>
+          Innovation fueled by the
+          <br className="afr-hero-break" /> community of{' '}
+          <span className="sr-only">
+            developers, designers, data analysts, dreamers, doers, builders, founders, AI engineers, cyber security engineers and Web3 developers.
+          </span>
+          <span className="afr-rotator" aria-hidden="true">
+            <span className="afr-rotate-word" key={role}>
+              {reducedMotion && paused ? 'Builders & innovators' : roles[role]}.
+            </span>
+          </span>
+        </h1>
+        <button
+          type="button"
+          className="afr-rotate-control"
+          onClick={() => setPaused((p) => !p)}
+          aria-pressed={paused}
+          aria-label={
+            paused
+              ? 'Play rotating community roles'
+              : 'Pause rotating community roles'
+          }
         >
-          <div className="w-[80%] text-center text-[80px] font-semibold font-sans  max-md:text-[2rem] max-md:leading-normal">
-            Innovation fueled by the community of
-            <span className="text-[#ffbe0b]"> {currentText}</span>
-          </div>
+          {paused ? 'Play animation' : 'Pause animation'}
+        </button>
+        <p className="afr-lead">
+          Join AfricInnovate Technologies on a journey to build a generation of
+          innovators. Learn practical digital skills, collaborate with a vibrant
+          community and turn ideas into real solutions.
+        </p>
+        <div className="afr-actions afr-center-actions">
+          <Link href="/training" className="afr-button">
+            Explore training ↗
+          </Link>
+          <Link href="/services" className="afr-button afr-secondary">
+            Explore our services
+          </Link>
         </div>
         <div
-          className="font-sans w-[645px]  font-revert text-[#b0b0d0] text-center mb-3  mt-5  text-lg font-medium max-md:w-[344px]"
-          data-aos="zoom-in"
-          data-aos-duration="1000"
-          data-aos-delay="500"
+          className="afr-hero-metrics"
+          aria-label="AfricInnovate community impact"
         >
-          Join Africinnovate Technologies on a journey to build a generation of
-          innovators. Our commitment to excellence and social impact sets the
-          stage for a brighter technological future in Africa.
-        </div>
-        <div
-          className="inline-flex items-start my-6"
-          data-aos="zoom-in"
-          data-aos-duration="1200"
-          data-aos-delay="700"
-          id="animationbutton"
-        >
-          <Button onClick={joinCommunity} className="w-[200px]">
-            Join our community
-          </Button>
+          {metrics.map(([number, label]) => (
+            <div key={label}>
+              <strong>{number}</strong>
+              <span>{label}</span>
+            </div>
+          ))}
         </div>
       </div>
-
-      <div
-        className="flex gap-[20px] flex-row max-md:flex-col items-center justify-center mt-[70px]"
-        data-aos="zoom-in"
-      >
-        <div className="flex">
-          <div className="flex items-start gap-10">
-            <div className="font-sans text-[2rem] font-bold">
-              <CountUpAnimation count={400} />
-              <div className="font-sans text-[#b0b0d0] font-bold text-[1.3rem]">
-                Students <br /> Trained
-              </div>
-            </div>
-
-            <div className="flex-col items-start ">
-              <div className="font-sans text-[2rem] font-bold">
-                <CountUpAnimation count={65} />
-                <div className="font-sans text-[#b0b0d0] font-bold text-[1.3rem]">
-                  Events <br /> Hosted
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="flex gap-10 max-md:gap-4">
-          <div className="flex-col items-start">
-            <div className="font-sans text-[2rem] font-bold">
-              <CountUpAnimation count={12} />
-              <div className="font-sans text-[#b0b0d0] font-bold text-[1.3rem]">
-                Hackathon <br /> Won
-              </div>
-            </div>
-          </div>
-          <div className="flex-col items-start">
-            <div className="font-sans text-[2rem] font-bold">
-              <CountUpAnimation count={120} />
-              <div className="font-sans text-[#b0b0d0] font-bold text-[1.3rem]">
-                Hub <br /> Users
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    </section>
   )
 }
-
-export default Hero

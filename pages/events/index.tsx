@@ -1,37 +1,27 @@
-'use client'
-
-import { getEventPosts } from '@/lib/utils'
+import Head from 'next/head'
+import { safeContentList } from '@/lib/cmsList'
 import { PostType } from '@/interfaces'
 import EventLayout from '@/components/EventLayout'
-// import Head from 'next/head'
-// import africImage from '@/public/Images/africinnovate.jpeg'
-
-interface EventPageProps {
+export default function Events({
+  data,
+  now,
+}: {
   data: PostType[]
+  now: number
+}) {
+  return (
+    <>
+      <Head>
+        <title>Upcoming Events | AfricInnovate</title>
+        <meta
+          name="description"
+          content="Explore AfricInnovate workshops, community events and training gatherings."
+        />
+      </Head>
+      <EventLayout data={data} now={now} full />
+    </>
+  )
 }
-
-export default function Event({ data }: EventPageProps) {
-
-  // const pageTitle = `${'Blog'} | Africinnovate`; // Customize this with your site name
-  // const description = `${'Latest tech trend for your perusal'}`;
-  // const ogImage = `${africImage}`; // Assuming your featureImage is an object with a file field
-  // const ogImage = `https:${data[0].fields.featureImage.fields.file.url}`; // Assuming your featureImage is an object with a file field
-
-
-  // <Head>
-  //   <title>{pageTitle}</title>
-  //   <meta name="description" content={description} />
-  //   <meta property="og:title" content={pageTitle} />
-  //   <meta property="og:description" content={description} />
-    {/* <meta property="og:image" content={ogImage} /> */}
-  // </Head>
-
-  return <EventLayout data={data} />
-}
-
 export async function getServerSideProps() {
-  const data = await getEventPosts()
-
-  // Return the data as props
-  return { props: { data } }
+  return { props: { data: await safeContentList('events'), now: Date.now() } }
 }

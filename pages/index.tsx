@@ -1,40 +1,43 @@
-import { GoogleTagManager } from '@next/third-parties/google'
 import Hero from '@/components/ui/Hero'
-import AboutSection from '@/components/ui/AboutSection'
+import AboutSection, { PartnershipCTA } from '@/components/ui/AboutSection'
 import BlogLayout from '@/components/BlogLayout'
-import { getBlogPosts, getEventPosts } from '@/lib/utils'
-import { PostType } from '@/interfaces'
 import EventLayout from '@/components/EventLayout'
+import { PostType } from '@/interfaces'
 import Head from 'next/head'
-interface BlogPageProps {
+import { safeContentList } from '@/lib/cmsList'
+export default function Home({
+  data,
+  eventData,
+  now,
+}: {
   data: PostType[]
   eventData: PostType[]
-  title: string
-}
-
-const Home = ({ data, eventData }: BlogPageProps) => {
+  now: number
+}) {
   return (
     <>
       <Head>
-        <GoogleTagManager gtmId="GTM-NV536PKC" />
-        <meta name="google-adsense-account" content="ca-pub-9738664936744628" />
+        <title>AfricInnovate | Learn, Build, Innovate</title>
+        <meta
+          name="description"
+          content="AfricInnovate is your Eket hub for practical digital skills, software solutions, blockchain and collaborative workspaces."
+        />
+        <link rel="canonical" href="https://www.africinnovate.com/" />
+
       </Head>
+
       <Hero />
       <AboutSection />
-      <div className="mt-20">
-        <EventLayout data={eventData} />
-        <BlogLayout title="Our Blog" data={data} />
-      </div>
+      <EventLayout data={eventData} now={now} />
+      <BlogLayout title="Our blog" data={data} />
+      <PartnershipCTA />
     </>
   )
 }
-
-export default Home
-
 export async function getServerSideProps() {
-  const eventData = await getEventPosts()
-  const data = await getBlogPosts()
-
-  // Return the data as props
-  return { props: { data, eventData } }
+  const [eventData, data] = await Promise.all([
+    safeContentList('events'),
+    safeContentList('blog'),
+  ])
+  return { props: { data, eventData, now: Date.now() } }
 }

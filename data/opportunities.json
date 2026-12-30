@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "lastAttemptAt": "2026-12-29T19:56:44Z",
+  "lastSuccessfulReviewAt": "2026-12-29T19:56:44Z",
+  "listings": [
+    {
+      "id": "codebastion-software-intern",
+      "kind": "Internship",
+      "title": "Software Development Intern",
+      "organisation": "CodeBastion",
+      "location": "Lagos, Nigeria · hybrid",
+      "detail": "Learn on client web and Flutter applications with engineering mentorship. Basic programming and a sample project required.",
+      "source": "Employer careers page",
+      "href": "https://codebastion.com.ng/careers/software-development-intern/",
+      "tracks": [
+        "web-development",
+        "mobile-development"
+      ],
+      "level": "Entry level",
+      "checkedAt": "2026-12-29T19:56:44Z",
+      "checkedOn": "2026-12-29",
+      "visibleUntil": "2027-01-01T19:56:44Z",
+      "status": "open",
+      "evidence": "Employer lists this as an open role, posted 5 Dec 2026, with application by email."
+    },
+    {
+      "id": "adc-digital-support",
+      "kind": "Internship",
+      "title": "IT & Digital Support Intern",
+      "organisation": "Africa Diaspora Corporation",
+      "location": "Abuja, Nigeria · hybrid",
+      "detail": "Graduate opportunity covering websites, digital products, testing, AI tools and IT support. Relevant degree or HND required.",
+      "source": "Employer careers page",
+      "href": "https://africadiasporacorporation.com/it-digital-support-internship-opportunity/",
+      "tracks": [
+        "web-development",
+        "mobile-development",
+        "product-management",
+        "product-design",
+        "ai-automation",
+        "data-analysis"
+      ],
+      "level": "Entry level",
+      "checkedAt": "2026-12-29T19:56:44Z",
+      "checkedOn": "2026-12-29",
+      "visibleUntil": "2027-01-01T19:56:44Z",
+      "status": "open",
+      "evidence": "Official employer listing provides application route and closes 3 Jan 2027.",
+      "deadline": "3 Jan 2027 · time zone not specified",
+      "closesAt": "2027-01-04T00:00:00+01:00"
+    },
+    {
+      "id": "canonical-grad-software",
+      "kind": "Job",
+      "title": "Graduate Software Engineer, Open Source and Linux",
+      "organisation": "Canonical",
+      "location": "Worldwide remote",
+      "detail": "Open-source engineering roles for 2026 and 2027 graduates with strong programming and Linux skills. Competitive degree requirements.",
+      "source": "Employer careers page",
+      "href": "https://job-boards.greenhouse.io/canonical/jobs/8456286",
+      "tracks": [
+        "web-development",
+        "devops",
+        "cyber-security"
+      ],
+      "level": "Entry level",
+      "checkedAt": "2026-12-29T19:56:44Z",
+      "checkedOn": "2026-12-29",
+      "visibleUntil": "2027-01-01T19:56:44Z",
+      "status": "open",
+      "evidence": "Official posting contains role details and open application route."
+    },
+    {
+      "id": "sap-young-professionals-ng",
+      "kind": "Programme",
+      "title": "SAP Young Professionals Program Nigeria 2027",
+      "organisation": "SAP",
+      "location": "Nigeria · online",
+      "detail": "Free two-month training for eligible recent graduates interested in SAP consulting, beginning late January. Job placement is not guaranteed.",
+      "source": "Employer careers page",
+      "href": "https://careers.sap.com/job/Lagos-SAP-Young-Professionals-Program-Nigeria-2027-101001/1460618933/",
+      "tracks": [
+        "data-analysis",
+        "ai-automation",
+        "product-management"
+      ],
+      "level": "Entry level",
+      "checkedAt": "2026-12-29T19:56:44Z",
+      "checkedOn": "2026-12-29",
+      "visibleUntil": "2027-01-01T19:56:44Z",
+      "status": "open",
+      "evidence": "Published 24 Dec 2026; official application link, eligibility and virtual programme details present."
+    },
+    {
+      "id": "innovation-ai-2027",
+      "kind": "Hackathon",
+      "title": "Innovation AI",
+      "organisation": "Butt Networks",
+      "location": "Worldwide online · ages 13+",
+      "detail": "First-time and experienced builders can develop working AI apps, automation or creative tools.",
+      "source": "Devpost organiser listing",
+      "href": "https://innovation-ai.devpost.com/",
+      "tracks": [
+        "ai-automation",
+        "web-development",
+        "mobile-development",
+        "product-design",
+        "devops"
+      ],
+      "level": "Beginner friendly",
+      "checkedAt": "2026-12-29T19:56:44Z",
+      "checkedOn": "2026-12-29",
+      "visibleUntil": "2027-01-01T19:56:44Z",
+      "status": "open",
+      "evidence": "Join hackathon and official submission deadline present; global, all skill levels.",
+      "deadline": "22 Jan 2027 · 21:00 PKT",
+      "closesAt": "2027-01-22T16:00:00Z"
+    },
+    {
+      "id": "cosmo-hacks-2026",
+      "kind": "Hackathon",
+      "title": "Cosmo Hacks 2026",
+      "organisation": "Cosmo Hacks",
+      "location": "Worldwide online · students 13+",
+      "detail": "Free beginner-friendly challenge to build websites, apps or tools for school and community life. Read student divisions and eligibility.",
+      "source": "Devpost organiser listing",
+      "href": "https://cosmohacks.devpost.com/",
+      "tracks": [
+        "web-development",
+        "mobile-development",
+        "product-design",
+        "ai-automation"
+      ],
+      "level": "Beginner friendly",
+      "checkedAt": "2026-12-29T19:56:44Z",
+      "checkedOn": "2026-12-29",
+      "visibleUntil": "2027-01-01T19:56:44Z",
+      "status": "open",
+      "evidence": "Organiser listing explicitly says registration/submissions open, student age and global eligibility.",
+      "deadline": "18 Jan 2027 · 16:00 CST",
+      "closesAt": "2027-01-18T22:00:00Z"
+    },
+    {
+      "id": "ai-finance-student",
+      "kind": "Hackathon",
+      "title": "AI in Finance: Investing & Financial Decisions",
+      "organisation": "Open Health AI Collective",
+      "location": "Worldwide online · students 14+",
+      "detail": "Build and evaluate an educational AI or data project using public or synthetic data. All skill levels welcome.",
+      "source": "Devpost organiser listing",
+      "href": "https://ai-in-finance-investing.devpost.com/",
+      "tracks": [
+        "data-analysis",
+        "ai-automation",
+        "web-development",
+        "product-design"
+      ],
+      "level": "Beginner friendly",
+      "checkedAt": "2026-12-29T19:56:44Z",
+      "checkedOn": "2026-12-29",
+      "visibleUntil": "2027-01-01T19:56:44Z",
+      "status": "open",
+      "evidence": "Join hackathon, student eligibility, and official deadline present.",
+      "deadline": "10 Jan 2027 · 23:45 EST",
+      "closesAt": "2027-01-11T04:45:00Z"
+    },
+    {
+      "id": "bnb-privacy-2027",
+      "kind": "Hackathon",
+      "title": "BNB Chain Privacy Hackathon",
+      "organisation": "BNB Chain · HackQuest",
+      "location": "Online · check track eligibility",
+      "detail": "Build privacy-focused blockchain applications in challenges spanning payments, agents and smart contracts.",
+      "source": "HackQuest organiser listing",
+      "href": "https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon",
+      "tracks": [
+        "blockchain",
+        "cyber-security",
+        "web-development",
+        "ai-automation"
+      ],
+      "level": "All levels",
+      "checkedAt": "2026-12-29T19:56:44Z",
+      "checkedOn": "2026-12-29",
+      "visibleUntil": "2027-01-01T19:56:44Z",
+      "status": "open",
+      "evidence": "Organiser shows Start Register and 17 days left; online from 15 Dec to 15 Jan.",
+      "deadline": "15 Jan 2027 · verify track deadline",
+      "closesAt": "2027-01-15T23:59:00Z",
+      "officialGuide": {
+        "label": "Organiser announcement",
+        "href": "https://www.bnbchain.org/en/blog/introducing-the-bnb-chain-privacy-hackathon-with-65-000-in-base-prizes"
+      }
+    },
+    {
+      "id": "masterz-web3-2027",
+      "kind": "Hackathon",
+      "title": "European Web3 & MiCA Hackathon 2027",
+      "organisation": "MasterZ",
+      "location": "European focus · confirm eligibility",
+      "detail": "Learn about regulatory-aware Web3 development before building a prototype.",
+      "source": "MasterZ organiser listing",
+      "href": "https://www.masterzblockchain.com/hackathon",
+      "tracks": [
+        "blockchain",
+        "product-management"
+      ],
+      "level": "All levels",
+      "checkedAt": "2026-12-29T19:56:44Z",
+      "checkedOn": "2026-12-29",
+      "visibleUntil": "2026-12-31T00:00:00Z",
+      "status": "open",
+      "evidence": "Official page shows Apply to Build and December admission; earlier verified closing date retained.",
+      "deadline": "30 Dec 2026 · time zone not specified",
+      "closesAt": "2026-12-31T00:00:00Z"
+    },
+    {
+      "id": "codebastion-social-media",
+      "kind": "Job",
+      "title": "Social Media Manager",
+      "organisation": "CodeBastion",
+      "location": "Lagos, Nigeria · hybrid",
+      "detail": "Plan campaigns, produce content and track performance for businesses. Requires at least two years of relevant work.",
+      "source": "Employer careers page",
+      "href": "https://codebastion.com.ng/careers/social-media-manager/",
+      "tracks": [
+        "digital-marketing",
+        "data-analysis"
+      ],
+      "level": "Experienced",
+      "checkedAt": "2026-12-29T19:56:44Z",
+      "checkedOn": "2026-12-29",
+      "visibleUntil": "2027-01-01T19:56:44Z",
+      "status": "open",
+      "evidence": "Official posting contains role details and open application route."
+    },
+    {
+      "id": "canonical-security",
+      "kind": "Job",
+      "title": "Security Software Engineer",
+      "organisation": "Canonical",
+      "location": "Worldwide remote",
+      "detail": "Develop secure open-source software, respond to vulnerabilities and improve defensive engineering practices.",
+      "source": "Employer careers page",
+      "href": "https://canonical.com/careers/5146620/security-software-engineer-remote",
+      "tracks": [
+        "cyber-security",
+        "devops"
+      ],
+      "level": "Experienced",
+      "checkedAt": "2026-12-29T19:56:44Z",
+      "checkedOn": "2026-12-29",
+      "visibleUntil": "2027-01-01T19:56:44Z",
+      "status": "open",
+      "evidence": "Official posting contains role details and open application route."
+    },
+    {
+      "id": "canonical-ux",
+      "kind": "Job",
+      "title": "UX Designer – Developer Experience",
+      "organisation": "Canonical",
+      "location": "Remote · EMEA",
+      "detail": "Design usable developer tooling and improve complex open-source workflows.",
+      "source": "Employer careers page",
+      "href": "https://canonical.com/careers/7043026/ux-designer-developer-experience-remote",
+      "tracks": [
+        "product-design"
+      ],
+      "level": "Experienced",
+      "checkedAt": "2026-12-29T19:56:44Z",
+      "checkedOn": "2026-12-29",
+      "visibleUntil": "2027-01-01T19:56:44Z",
+      "status": "open",
+      "evidence": "Official posting contains role details and open application route."
+    },
+    {
+      "id": "canonical-product-security",
+      "kind": "Job",
+      "title": "Product Manager – Security",
+      "organisation": "Canonical",
+      "location": "Remote · EMEA",
+      "detail": "Guide security products from research and roadmap through delivery with engineering and commercial teams.",
+      "source": "Employer careers page",
+      "href": "https://canonical.com/careers/6643483",
+      "tracks": [
+        "product-management",
+        "cyber-security"
+      ],
+      "level": "Experienced",
+      "checkedAt": "2026-12-29T19:56:44Z",
+      "checkedOn": "2026-12-29",
+      "visibleUntil": "2027-01-01T19:56:44Z",
+      "status": "open",
+      "evidence": "Official posting contains role details and open application route."
+    },
+    {
+      "id": "tether-frontend-ng",
+      "kind": "Job",
+      "title": "Frontend Desktop Engineer",
+      "organisation": "Tether",
+      "location": "Remote · Nigeria listed",
+      "detail": "Develop desktop communication software with React and TypeScript.",
+      "source": "Employer careers page",
+      "href": "https://tether.recruitee.com/o/frontend-desktop-engineer-nigeria",
+      "tracks": [
+        "web-development",
+        "blockchain"
+      ],
+      "level": "Experienced",
+      "checkedAt": "2026-12-29T19:56:44Z",
+      "checkedOn": "2026-12-29",
+      "visibleUntil": "2027-01-01T19:56:44Z",
+      "status": "open",
+      "evidence": "Official posting contains role details and open application route."
+    },
+    {
+      "id": "tether-mobile-worldwide",
+      "kind": "Job",
+      "title": "Mobile Engineer · React Native",
+      "organisation": "Tether",
+      "location": "Worldwide remote · Nigeria listed",
+      "detail": "Build peer-to-peer mobile communication features in React Native.",
+      "source": "Employer careers page",
+      "href": "https://tether.recruitee.com/o/mobile-engineer-react-native-100-remote-worldwide",
+      "tracks": [
+        "mobile-development",
+        "blockchain"
+      ],
+      "level": "Experienced",
+      "checkedAt": "2026-12-29T19:56:44Z",
+      "checkedOn": "2026-12-29",
+      "visibleUntil": "2027-01-01T19:56:44Z",
+      "status": "open",
+      "evidence": "Official posting contains role details and open application route."
+    }
+  ],
+  "failedChecks": [
+    {
+      "id": "trust-wallet-ai",
+      "href": "https://jobs.ashbyhq.com/trust-wallet/87c32867-4e32-473c-b818-8eae0306f46a",
+      "status": "unverified",
+      "checkedAt": "2026-12-29T19:56:44Z",
+      "reason": "Direct source rendered only JavaScript shell; no positive availability evidence."
+    },
+    {
+      "id": "0x-api-products",
+      "href": "https://jobs.ashbyhq.com/0x/8422810e-c792-4828-8af4-083078d0911d",
+      "status": "unverified",
+      "checkedAt": "2026-12-29T19:56:44Z",
+      "reason": "Direct source inaccessible; no positive availability evidence."
+    },
+    {
+      "id": "flexisaf-ai-native-backend-intern",
+      "href": "https://flexisaf.zohorecruit.com/jobs/Careers/440366000015521110/AI-Native-Backend-Development-Intern",
+      "status": "closed",
+      "checkedAt": "2026-12-29T19:56:44Z",
+      "reason": "Employer ATS explicitly says job no longer available."
+    }
+  ]
+}
