@@ -24,7 +24,7 @@ export default function EventLayout({ data, full = false, now }: { data: PostTyp
   }
   if (!hasUpcoming && !recent.length) return null
   return (
-    <section className="afr-shell afr-section" aria-labelledby="afr-current-events">
+    <section className="afr-shell afr-section" aria-labelledby="afr-current-events" data-afr-events={full || undefined}>
       <div className="afr-section-heading">
         <div>
           <p className="afr-kicker">Community & events</p>

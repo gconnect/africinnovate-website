@@ -2398,3 +2398,60 @@ button {
     .afr-collaboration > .afr-card:nth-child(3n) { --afr-offset: 10px; }
   }
 }
+
+/* The gallery position is driven solely by the selected photograph. */
+.afr-event-position {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--afr-gold);
+  pointer-events: none;
+  transform-origin: left;
+}
+@keyframes afr-event-focus {
+  from { opacity: .55; }
+}
+@keyframes afr-event-date {
+  from { color: var(--afr-gold); }
+}
+@keyframes afr-print {
+  from { translate: 0 85%; opacity: .2; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-afr-events] .afr-featured-event[data-afr-motion-visible] .afr-event-date {
+    animation: afr-event-date 1.1s .2s ease-out backwards;
+  }
+  .afr-event-carousel .afr-past-highlight[data-afr-motion-visible] {
+    animation-name: afr-side-entry;
+    --afr-offset: 9px;
+  }
+  .afr-event-recent .afr-gallery-buttons button:active { scale: .94; }
+  .afr-event-recent .afr-gallery-buttons button { transition: scale var(--afr-feedback); }
+  .afr-event-viewer[open] .afr-kids-dialog-content {
+    animation: afr-settle var(--afr-disclose) var(--afr-ease-out) backwards;
+  }
+  .afr-event-viewer[open] .afr-kids-dialog-footer p {
+    animation: afr-event-focus var(--afr-disclose) ease-out backwards;
+  }
+  .afr-event-position { transition: transform .32s var(--afr-ease-out); }
+
+  /* Use the three arches already printed on each newsletter cover. */
+  [data-afr-editions] .afr-substack-card[data-afr-motion-visible] .afr-substack-pattern i {
+    animation: afr-print .68s var(--afr-ease-out) backwards;
+    animation-delay: calc(var(--afr-motion-order, 0) * var(--afr-stagger) + var(--arch-delay, 0ms));
+  }
+  [data-afr-editions] .afr-substack-pattern i:nth-child(2) { --arch-delay: 85ms; }
+  [data-afr-editions] .afr-substack-pattern i:nth-child(3) { --arch-delay: 170ms; }
+  [data-afr-editions] .afr-substack-pattern {
+    transition: translate .36s var(--afr-ease-out);
+  }
+  [data-afr-editions] .afr-substack-card:is(:hover,:focus-within) .afr-substack-pattern {
+    translate: -6px -5px;
+  }
+  [data-afr-editions] .afr-substack-read {
+    transition: translate var(--afr-disclose) var(--afr-ease-out);
+  }
+  [data-afr-editions] .afr-substack-card:is(:hover,:focus-within) .afr-substack-read {
+    translate: 4px 0;
+  }
+}

@@ -26,7 +26,7 @@ export default function EventPhotoGallery({ title, date, photos }: {
       <button ref={trigger} type="button" className="afr-button afr-secondary afr-event-gallery-trigger" onClick={open}>
         View event photos ({photos.length})
       </button>
-      <dialog ref={viewer} className="afr-kids-dialog" aria-labelledby={headingId} aria-describedby={captionId}
+      <dialog ref={viewer} className="afr-kids-dialog afr-event-viewer" aria-labelledby={headingId} aria-describedby={captionId}
         onClose={() => trigger.current?.focus()}
         onCancel={event => { event.preventDefault(); close() }}
         onClick={event => { if (event.target === event.currentTarget) close() }}
@@ -36,9 +36,12 @@ export default function EventPhotoGallery({ title, date, photos }: {
             <div><p className="afr-kicker">{date}</p><h2 id={headingId}>{title} · Photo gallery</h2></div>
             <button ref={closeButton} type="button" className="afr-kids-dialog-close" aria-label="Close event photo gallery" onClick={close}>×</button>
           </header>
-          <div className="afr-kids-dialog-image"><Image src={photo.src} alt={photo.alt} fill sizes="90vw" /></div>
+          <div className="afr-kids-dialog-image">
+            <Image src={photo.src} alt={photo.alt} fill sizes="90vw" />
+            <span className="afr-event-position" aria-hidden="true" style={{ transform: `scaleX(${(index + 1) / photos.length})` }} />
+          </div>
           <div className="afr-kids-dialog-footer">
-            <div id={captionId} aria-live="polite"><strong>{index + 1} of {photos.length}</strong><p>{photo.caption}</p></div>
+            <div id={captionId} aria-live="polite"><strong>{index + 1} of {photos.length}</strong><p key={index}>{photo.caption}</p></div>
             <div className="afr-gallery-buttons">
               <button type="button" aria-label="Previous event photo" disabled={index === 0} onClick={() => move(-1)}>‹</button>
               <button type="button" aria-label="Next event photo" disabled={index === photos.length - 1} onClick={() => move(1)}>›</button>

@@ -1226,3 +1226,44 @@
 .careersLink { margin:1.3rem 0; color:var(--muted); font-size:.9rem; }
 .careersLink a { display:inline-flex; gap:5px; align-items:center; color:#f59e42; font-weight:700; }
 .careersLink a:hover { text-decoration:underline; }
+
+/* Keep the board still during search. Feedback follows the selected control. */
+@keyframes select-filter {
+  from { box-shadow: 0 0 0 0 #ffbe0b66; }
+  to { box-shadow: 0 0 0 6px #ffbe0b00; }
+}
+@keyframes update-count {
+  from { color: var(--gold); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opportunityPage .filters button[aria-pressed='true'] {
+    animation: select-filter .42s ease-out;
+  }
+  .opportunityPage .boardResults > span {
+    animation: update-count .52s ease-out;
+    font-variant-numeric: tabular-nums;
+  }
+  .opportunityPage .searchBox {
+    transition: border-color var(--afr-feedback), box-shadow var(--afr-feedback);
+  }
+  .opportunityPage .searchBox svg,
+  .opportunityPage .listingFooter a svg {
+    transition: transform var(--afr-disclose) var(--afr-ease-out), color var(--afr-feedback);
+  }
+  .opportunityPage .searchBox:focus-within svg {
+    color: var(--gold);
+    transform: rotate(-12deg);
+  }
+  .opportunityPage .listing[data-afr-motion-visible] {
+    animation-duration: .28s;
+    animation-delay: 0s;
+    --afr-rise: 0px;
+  }
+  .opportunityPage .listing:is(:hover,:focus-within) {
+    transform: none;
+    border-color: var(--gold);
+  }
+  .opportunityPage .listingFooter a:is(:hover,:focus-visible) svg {
+    transform: translate(2px,-2px);
+  }
+}

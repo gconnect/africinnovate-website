@@ -17,5 +17,5 @@ export default function Blog({ data }: { data: PostType[] }) {
   )
 }
 export async function getServerSideProps() {
-  return { props: { data: await safeContentList('blog') } }
+  return { props: { data: await safeContentList('blog'), now: Date.now() } }
 }

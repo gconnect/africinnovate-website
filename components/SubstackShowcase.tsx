@@ -6,6 +6,7 @@ export default function SubstackShowcase({ full }: { full?: boolean }) {
   return (
     <section
       className="afr-substack-showcase"
+      data-afr-editions={full || undefined}
       aria-labelledby={full ? undefined : 'afr-substack-heading'}
       aria-label={full ? 'AfricInnovate Substack articles' : undefined}
     >

@@ -129,7 +129,7 @@ export default function OpportunityBoard({
             <label className={styles.entryToggle}><input type="checkbox" checked={entryOnly} onChange={event => setEntryOnly(event.target.checked)} /> Entry level &amp; beginner friendly</label>
           </div>
           <div className={styles.boardResults} aria-live="polite">
-            <span>
+            <span key={filtered.length}>
               {filtered.length}{' '}
               {filtered.length === 1 ? 'opportunity' : 'opportunities'} shown
             </span>
