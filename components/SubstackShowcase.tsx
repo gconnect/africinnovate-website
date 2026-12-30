@@ -17,7 +17,7 @@ export default function SubstackShowcase({ full }: { full?: boolean }) {
           <h2 id="afr-substack-heading">From our Substack.</h2>
         </div>
         <a className="afr-textlink" href={SUBSTACK + 'archive'}>
-          View all editions ↗
+          View all editions
         </a>
       </div>}
       <div className={'afr-grid ' + (full ? 'afr-grid-two' : 'afr-grid-three')}>
@@ -48,15 +48,15 @@ export default function SubstackShowcase({ full }: { full?: boolean }) {
               <a
                 className="afr-textlink afr-substack-read"
                 href={post.url}
-                aria-label={'Read article ↗ ' + post.title + ' on Substack'}
+                aria-label={'Read article ' + post.title + ' on Substack'}
               >
-                Read article ↗
+                Read article
               </a>
             </div>
           </article>
         ))}
       </div>
-      {full && <a className="afr-textlink afr-substack-all" href={SUBSTACK + 'archive'}>View all editions ↗</a>}
+      {full && <a className="afr-textlink afr-substack-all" href={SUBSTACK + 'archive'}>View all editions</a>}
     </section>
   )
 }

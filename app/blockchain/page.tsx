@@ -3,7 +3,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import {
   FiArrowRight,
-  FiArrowUpRight,
   FiBookOpen,
   FiCalendar,
   FiCompass,
@@ -232,7 +231,7 @@ export default function BlockchainPage() {
                 Explore learning paths <FiArrowRight aria-hidden />
               </a>
               <Link href="/opportunities" className={styles.secondary}>
-                Browse opportunities <FiArrowUpRight aria-hidden />
+                Browse opportunities
               </Link>
             </div>
           </div>
@@ -289,7 +288,7 @@ export default function BlockchainPage() {
                   </Link>
                 ) : (
                   <a className={styles.cardLink} href={link}>
-                    {action} <FiArrowUpRight aria-hidden />
+                    {action}
                   </a>
                 )}
               </article>
@@ -340,10 +339,10 @@ export default function BlockchainPage() {
                 </p>
                 <div className={styles.proofLinks}>
                   <a href="https://luma.com/Cartesi_Akwa_Ibom">
-                    Event programme <FiArrowUpRight aria-hidden />
+                    Event programme
                   </a>
                   <a href="https://cartesi.io/blog/ecosystem-recap-202403/">
-                    Cartesi recap <FiArrowUpRight aria-hidden />
+                    Cartesi recap
                   </a>
                 </div>
               </div>
@@ -361,10 +360,10 @@ export default function BlockchainPage() {
                 </p>
                 <div className={styles.proofLinks}>
                   <a href="https://github.com/Consensys-Incorporated/teku/pull/8543">
-                    Teku contribution <FiArrowUpRight aria-hidden />
+                    Teku contribution
                   </a>
                   <a href="https://github.com/besu-eth/besu/pull/7563">
-                    Besu contribution <FiArrowUpRight aria-hidden />
+                    Besu contribution
                   </a>
                 </div>
               </div>
@@ -384,7 +383,7 @@ export default function BlockchainPage() {
               blockchain.
             </p>
             <a href="https://gdg.community.dev/events/details/google-gdg-eket-presents-devfest-eket-2024/">
-              GDG event record <FiArrowUpRight aria-hidden />
+              GDG event record
             </a>
           </article>
           <article>
@@ -399,7 +398,7 @@ export default function BlockchainPage() {
               Cartesi dApps.
             </p>
             <a href="https://luma.com/i.build.i.am_ep5">
-              Podcast programme <FiArrowUpRight aria-hidden />
+              Podcast programme
             </a>
           </article>
           <article>
@@ -415,10 +414,10 @@ export default function BlockchainPage() {
             </p>
             <div className={styles.proofLinks}>
               <a href="https://www.gloryjustin.com/#achievements">
-                Founder&apos;s portfolio <FiArrowUpRight aria-hidden />
+                Founder&apos;s portfolio
               </a>
               <a href="https://wfa-2026.eventcrib.com/">
-                Event programme <FiArrowUpRight aria-hidden />
+                Event programme
               </a>
             </div>
           </article>
@@ -427,7 +426,7 @@ export default function BlockchainPage() {
 
       <section className={styles.section + " " + styles.opportunityTeaser} aria-labelledby="opportunity-teaser-heading">
         <div><h2 id="opportunity-teaser-heading">Find your next Web3 opportunity.</h2><p>Explore curated roles, hackathons and discovery platforms on our dedicated opportunity board.</p></div>
-        <Link href="/opportunities" className={styles.primary}>Explore opportunities <FiArrowUpRight aria-hidden /></Link>
+        <Link href="/opportunities" className={styles.primary}>Explore opportunities</Link>
       </section>
 
       <section
@@ -460,7 +459,7 @@ export default function BlockchainPage() {
               href={inquiry('Blockchain ecosystem partnership')}
               className={styles.primary}
             >
-              Talk to us about a partnership <FiArrowUpRight aria-hidden />
+              Talk to us about a partnership
             </a>
           </div>
           <div className={styles.partnerOptions}>

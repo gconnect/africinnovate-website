@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import {
-  FiArrowUpRight,
   FiBriefcase,
   FiCalendar,
   FiCode,
@@ -192,7 +191,7 @@ export default function OpportunityBoard({
                       </time>
                     </span>
                     <a href={item.href}>
-                      View source <FiArrowUpRight aria-hidden />
+                      View source
                       <span className={styles.srOnly}>
                         : {item.title} on {item.source}
                       </span>
@@ -203,7 +202,7 @@ export default function OpportunityBoard({
                       className={styles.guideLink}
                       href={item.officialGuide.href}
                     >
-                      {item.officialGuide.label} <FiArrowUpRight aria-hidden />
+                      {item.officialGuide.label}
                     </a>
                   )}
                 </article>
@@ -227,7 +226,7 @@ export default function OpportunityBoard({
           {filtered.length > limit && <button className={styles.moreListings} type="button" onClick={() => setLimit(value => value + 8)}>Show more opportunities ({filtered.length - limit})</button>}
         </div>
 
-        <p className={styles.careersLink}>Interested in working with AfricInnovate? <Link href="/careers">Visit our careers page <FiArrowUpRight aria-hidden /></Link></p>
+        <p className={styles.careersLink}>Interested in working with AfricInnovate? <Link href="/careers">Visit our careers page</Link></p>
         <div className={styles.sourceHeading}>
           <div>
             <h2>Bookmark the opportunity platforms.</h2>
@@ -243,7 +242,6 @@ export default function OpportunityBoard({
               <span>{source.type}</span>
               <strong>
                 {source.name}
-                <FiArrowUpRight aria-hidden />
               </strong>
               <p>{source.detail}</p>
             </a>

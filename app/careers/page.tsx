@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { TRAINER_FORM_URL } from '@/lib/siteContent'
-import { FiArrowUpRight } from 'react-icons/fi'
 import styles from '@/app/blockchain/blockchain.module.css'
 
 export const metadata: Metadata = {
@@ -28,13 +27,13 @@ export default function Careers() {
             <h2 id="trainer-title">Join our trainer talent pool.</h2>
             <p>Experienced trainers across our technology and digital skills tracks can register their interest in future programmes and short-term teaching assignments. This is an expression of interest, not an open vacancy or guaranteed employment.</p>
           </div>
-          <a className={styles.primary} href={TRAINER_FORM_URL} target="_blank" rel="noopener noreferrer">Register as a trainer <FiArrowUpRight aria-hidden /><span className={styles.srOnly}> (opens in a new tab)</span></a>
+          <a className={styles.primary} href={TRAINER_FORM_URL} target="_blank" rel="noopener noreferrer">Register as a trainer<span className={styles.srOnly}> (opens in a new tab)</span></a>
         </div>
       </section>
       <section className="afr-section afr-careers-explore" aria-labelledby="external-careers-title">
         <h2 id="external-careers-title">Looking for other opportunities?</h2>
         <p className="afr-lead">Explore the wider technology community for jobs, internships, hackathons and programmes.</p>
-        <Link className="afr-button" href="/opportunities">Browse jobs &amp; opportunities <FiArrowUpRight aria-hidden /></Link>
+        <Link className="afr-button" href="/opportunities">Browse jobs &amp; opportunities</Link>
       </section>
     </div>
   )

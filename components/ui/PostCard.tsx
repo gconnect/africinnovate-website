@@ -34,7 +34,7 @@ export default function PostCard({
           {text.slice(0, textLimit)}
           {text.length > textLimit ? '…' : ''}
         </p>
-        <span className="afr-textlink">Read article ↗</span>
+        <span className="afr-textlink">Read article</span>
       </Link>
     </article>
   )

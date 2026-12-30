@@ -35,7 +35,7 @@ export default function PastEvents({
           Learning, sharing and building together in Eket.
         </p>
         <Link href="/events" className="afr-textlink">
-          See upcoming events ↗
+          See upcoming events
         </Link>
       </section>
       <section className="afr-section">

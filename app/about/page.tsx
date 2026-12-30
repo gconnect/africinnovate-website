@@ -85,7 +85,7 @@ export default function About() {
           </p>
         </div>
         <Link href="/partnerships" className="afr-button">
-          Get involved ↗
+          Get involved
         </Link>
       </section>
     </div>

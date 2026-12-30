@@ -150,7 +150,7 @@ export default function CommunityMoments() {
       </div>
       <div className="afr-strip-caption">
         <p>Real people. Real projects. A community that builds together.</p>
-        <Link href="/past-events" className="afr-textlink">Explore community moments ↗</Link>
+        <Link href="/past-events" className="afr-textlink">Explore community moments</Link>
       </div>
     </section>
   )

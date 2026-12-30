@@ -100,7 +100,7 @@ export default function Hero() {
         </p>
         <div className="afr-actions afr-center-actions">
           <Link href="/training" className="afr-button">
-            Explore training ↗
+            Explore training
           </Link>
           <Link href="/services" className="afr-button afr-secondary">
             Explore our services

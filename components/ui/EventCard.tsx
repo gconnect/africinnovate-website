@@ -30,7 +30,7 @@ export default function EventCard({ post }: { post: PostType }) {
             : 'Event'}
         </p>
         <h3>{post.fields.title}</h3>
-        <span className="afr-textlink">View event ↗</span>
+        <span className="afr-textlink">View event</span>
       </Link>
     </article>
   )

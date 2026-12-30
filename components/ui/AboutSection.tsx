@@ -52,7 +52,7 @@ export default function AboutSection() {
               <span className="afr-number">{no} /</span>
               <h3>{title}</h3>
               <p>{description}</p>
-              <span className="afr-textlink">{link} ↗</span>
+              <span className="afr-textlink">{link}</span>
             </Link>
           ))}
         </div>
@@ -75,7 +75,7 @@ export default function AboutSection() {
             building, receive meaningful feedback and are part of a community.
           </p>
           <Link href="/about" className="afr-textlink">
-            Get to know us ↗
+            Get to know us
           </Link>
         </div>
       </section>
@@ -95,7 +95,7 @@ export function PartnershipCTA() {
           </p>
         </div>
         <Link className="afr-button" href="/partnerships">
-          Explore partnership options ↗
+          Explore partnership options
         </Link>
       </div>
     </section>

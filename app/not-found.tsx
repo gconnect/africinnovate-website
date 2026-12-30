@@ -14,10 +14,10 @@ export default function NotFound() {
       </p>
       <div className="afr-actions">
         <Link className="afr-button" href="/">
-          Return home ↗
+          Return home
         </Link>
         <Link className="afr-textlink" href="/training">
-          Explore training ↗
+          Explore training
         </Link>
       </div>
     </div>

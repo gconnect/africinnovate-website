@@ -40,7 +40,7 @@ export default function AppFooter() {
                   </a>
                 ))}
               </nav>
-              <a href={SUBSTACK}>Substack newsletter ↗</a>
+              <a href={SUBSTACK}>Substack newsletter</a>
             </div>
           </div>
           <div>
@@ -72,7 +72,7 @@ export default function AppFooter() {
               className="afr-textlink"
               href="https://www.google.com/maps/search/?api=1&query=16+Uqua+Road+Eket+Akwa+Ibom+Nigeria"
             >
-              Get directions ↗
+              Get directions
             </a>
           </div>
         </div>

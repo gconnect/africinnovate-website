@@ -36,7 +36,7 @@ export default function Workspace() {
               href={googleDirections}
               target="_blank" rel="noopener noreferrer"
             >
-              Get directions ↗
+              Get directions
             </a>
           </div>
         </div>
@@ -100,7 +100,7 @@ export default function Workspace() {
           </p>
           <div className="afr-actions">
             <a href={googleDirections} className="afr-button" target="_blank" rel="noopener noreferrer">Get directions</a>
-            <a href="tel:+2348158868727" className="afr-textlink">Call +234 815 886 8727 ↗</a>
+            <a href="tel:+2348158868727" className="afr-textlink">Call +234 815 886 8727</a>
           </div>
         </div>
       </section>

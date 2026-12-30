@@ -13,7 +13,7 @@ export default function HighlightCard({ item, showGallery = false }: { item: Pas
       <h3>{item.title}</h3>
       <p>{item.detail}</p>
       {showGallery && item.gallery && item.gallery.length > 0 && <EventPhotoGallery title={item.title} date={item.date} photos={item.gallery} />}
-      {item.source && <a className="afr-textlink" href={item.source}>Event details ↗</a>}
+      {item.source && <a className="afr-textlink" href={item.source}>Event details</a>}
     </article>
   )
 }

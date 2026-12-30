@@ -72,7 +72,7 @@ export default function Partners() {
           <p>Explore past activities and contact us about a future program.</p>
         </div>
         <Link href="/past-events" className="afr-button">
-          Past events ↗
+          Past events
         </Link>
       </section>
     </div>

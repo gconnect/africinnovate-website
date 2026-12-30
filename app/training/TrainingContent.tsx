@@ -45,7 +45,7 @@ export default function TrainingContent({ initialNow }: { initialNow: number }) 
           <div className="afr-actions afr-training-intro-actions">
             <a className="afr-button" href="#afr-course-catalogue">Browse courses</a>
             <a className="afr-button afr-secondary" href="#afr-enrolment">Join the next cohort</a>
-            <Link className="afr-textlink" href="/training/children-bootcamp">Children &amp; Teens Bootcamp ↗</Link>
+            <Link className="afr-textlink" href="/training/children-bootcamp">Children &amp; Teens Bootcamp</Link>
           </div>
         </div>
         <div className="afr-training-hero-art" data-afr-scene="training">
@@ -71,12 +71,12 @@ export default function TrainingContent({ initialNow }: { initialNow: number }) 
             <div className="afr-actions">
               {registrationIsOpen(intake, current) ? (
                 <a href={intake.registrationUrl} className="afr-button">
-                  Register for the bootcamp ↗
+                  Register for the bootcamp
                 </a>
               ) : (
                 <p role="status">Registration closed</p>
               )}
-              <a href={FUTURE_COHORT_FORM_URL} className="afr-button afr-secondary">Join a future cohort ↗</a>
+              <a href={FUTURE_COHORT_FORM_URL} className="afr-button afr-secondary">Join a future cohort</a>
             </div>
           </div>
         </section>
@@ -171,13 +171,13 @@ export default function TrainingContent({ initialNow }: { initialNow: number }) 
                 <p><strong>{nextConfirmed.cohort}</strong> · starts {nextConfirmed.dateLabel}{nextConfirmed.deadlineLabel ? ' · ' + nextConfirmed.deadlineLabel : ''}.</p>
                 {nextConfirmed.price && <p className="afr-enrolment-offer">Current bootcamp offer: <strong>{nextConfirmed.price}</strong></p>}
                 <p className="afr-enrolment-note">Select your course in the official registration form. Submitting an application does not automatically confirm a seat or charge you.</p>
-                <div className="afr-actions"><a href={nextConfirmed.registrationUrl} className="afr-button">Continue to registration ↗</a><a href={FUTURE_COHORT_FORM_URL} className="afr-button afr-secondary">Join a future cohort ↗</a></div>
+                <div className="afr-actions"><a href={nextConfirmed.registrationUrl} className="afr-button">Continue to registration</a><a href={FUTURE_COHORT_FORM_URL} className="afr-button afr-secondary">Join a future cohort</a></div>
               </>
             ) : (
               <>
                 <p>No confirmed date is published for this preference. Join the waitlist; admissions will confirm dates, availability and fees.</p>
                 <p className="afr-enrolment-note">Select your course and preferred intake in the waitlist form. No payment or seat reservation is required.</p>
-                <a href={FUTURE_COHORT_FORM_URL} className="afr-button">Join a future cohort ↗</a>
+                <a href={FUTURE_COHORT_FORM_URL} className="afr-button">Join a future cohort</a>
               </>
             )}
           </div>
@@ -195,9 +195,9 @@ export default function TrainingContent({ initialNow }: { initialNow: number }) 
               <h3>{title}</h3>
               <p>{desc}</p>
               {title === CHILDREN_BOOTCAMP ? (
-                <Link className="afr-textlink" href="/training/children-bootcamp">Explore the children & teens bootcamp ↗</Link>
+                <Link className="afr-textlink" href="/training/children-bootcamp">Explore the children & teens bootcamp</Link>
               ) : (
-                <button className="afr-textlink" onClick={() => inquire(title)}>Enquire ↗</button>
+                <button className="afr-textlink" onClick={() => inquire(title)}>Enquire</button>
               )}
             </article>
           ))}

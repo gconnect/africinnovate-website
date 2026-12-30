@@ -31,7 +31,7 @@ export default function EventLayout({ data, full = false, now }: { data: PostTyp
           <p className="afr-kicker">Community & events</p>
           {full ? <h1 id="afr-current-events">{heading}<span>.</span></h1> : <h2 id="afr-current-events">{heading}</h2>}
         </div>
-        <Link href="/past-events" className="afr-textlink">View past events ↗</Link>
+        <Link href="/past-events" className="afr-textlink">View past events</Link>
       </div>
       {hasUpcoming && (
         <>
@@ -47,11 +47,11 @@ export default function EventLayout({ data, full = false, now }: { data: PostTyp
                 {event.deadlineLabel && <p>{event.deadlineLabel}</p>}
                 <div className="afr-actions">
                   {event.registrationUrl && (current !== null && registrationIsOpen(event, current) ? (
-                    <a className="afr-button" href={event.registrationUrl}>{event.category !== 'event' ? 'Register for the bootcamp' : 'Register for the event'} ↗</a>
+                    <a className="afr-button" href={event.registrationUrl}>{event.category !== 'event' ? 'Register for the bootcamp' : 'Register for the event'}</a>
                   ) : (
                     <p role="status" className="afr-event-closed">Registration closed</p>
                   ))}
-                  {event.category === 'training' && <a className="afr-button afr-secondary" href={FUTURE_COHORT_FORM_URL}>Join a future cohort ↗</a>}
+                  {event.category === 'training' && <a className="afr-button afr-secondary" href={FUTURE_COHORT_FORM_URL}>Join a future cohort</a>}
                 </div>
               </div>
             </article>
@@ -77,7 +77,7 @@ export default function EventLayout({ data, full = false, now }: { data: PostTyp
             {recent.map(item => <HighlightCard key={item.id} item={item} showGallery />)}
             {archived.map(item => <EventCard post={item} key={item.sys.id} />)}
           </div>
-          <Link href="/past-events" className="afr-textlink">View all past events ↗</Link>
+          <Link href="/past-events" className="afr-textlink">View all past events</Link>
         </section>
       )}
     </section>

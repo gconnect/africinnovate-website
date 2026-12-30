@@ -33,7 +33,7 @@ export function BootcampAnnouncement({ initialNow }: { initialNow?: number }) {
         </div>
         {registrationOpen ? (
           <Link href="/training#afr-next-bootcamp" className="afr-announcement-action">
-            View bootcamp &amp; register <span aria-hidden="true">↗</span>
+            View bootcamp &amp; register
           </Link>
         ) : (
           <span className="afr-announcement-closed">Registration closed</span>

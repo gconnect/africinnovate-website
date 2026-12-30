@@ -26,7 +26,7 @@ export default function ChildrenBootcampContent({ initialNow }: { initialNow: nu
           <div>
             <h1>Children & Teens <span>Tech Bootcamp.</span></h1>
             <p className="afr-lead">A guided introduction to the skills that help young learners create, think critically and build with technology.</p>
-            <div className="afr-actions afr-training-intro-actions"><button className="afr-button" onClick={inquire}>Ask about the next bootcamp ↗</button>{galleries.length > 0 && <button type="button" className="afr-button afr-secondary" onClick={() => setActivePhoto(0)}>View past bootcamp photos</button>}</div>
+            <div className="afr-actions afr-training-intro-actions"><button className="afr-button" onClick={inquire}>Ask about the next bootcamp</button>{galleries.length > 0 && <button type="button" className="afr-button afr-secondary" onClick={() => setActivePhoto(0)}>View past bootcamp photos</button>}</div>
           </div>
           {childrenBootcampHero ? (
             <figure className="afr-child-hero-photo">
@@ -46,7 +46,7 @@ export default function ChildrenBootcampContent({ initialNow }: { initialNow: nu
               <div className="afr-event-body">
                 <h3>{event.title}</h3><p className="afr-event-date">Starts {event.dateLabel}</p><p>{event.detail}</p>
                 {event.duration && <p>{event.duration}</p>}{event.price && <p>{event.price}</p>}{event.deadlineLabel && <p>{event.deadlineLabel}</p>}
-                {now !== null && registrationIsOpen(event, now) && event.registrationUrl ? <a href={event.registrationUrl} className="afr-button">Register as a parent or guardian</a> : event.registrationUrl ? <p role="status">Registration closed</p> : <button className="afr-button" onClick={inquire}>Enquire about this bootcamp ↗</button>}
+                {now !== null && registrationIsOpen(event, now) && event.registrationUrl ? <a href={event.registrationUrl} className="afr-button">Register as a parent or guardian</a> : event.registrationUrl ? <p role="status">Registration closed</p> : <button className="afr-button" onClick={inquire}>Enquire about this bootcamp</button>}
               </div>
             </article>
           ))}
@@ -86,7 +86,7 @@ export default function ChildrenBootcampContent({ initialNow }: { initialNow: nu
       <section className="afr-shell afr-section afr-child-final">
         <div className="afr-band">
           <div><h2>Let’s find the right programme<br />for your child.</h2><p>Parents and guardians can ask about the next intake and receive the confirmed details when available.</p></div>
-          <button className="afr-button" onClick={inquire}>Contact the training team ↗</button>
+          <button className="afr-button" onClick={inquire}>Contact the training team</button>
         </div>
       </section>
     </div>
