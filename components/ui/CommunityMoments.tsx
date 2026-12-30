@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from 'react'
 
 const communityPhotos = [
   {
-    src: '/Images/community-2026/get-skilled-up-2025-training.webp',
-    alt: 'Adult learners working together on laptops at AfricInnovate’s Get Skilled Up training programme in 2025.',
+    src: '/Images/community-2026/get-skilled-up-2025-training-dsc1492.webp',
+    alt: 'Adult participants discussing a practical exercise at a laptop during AfricInnovate’s Get Skilled Up training in December 2025.',
     label: 'Adult tech training',
     date: 'Get Skilled Up · 2025',
     position: 'center 49%',
