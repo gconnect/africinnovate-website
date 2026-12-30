@@ -2163,7 +2163,47 @@ button {
   .afr-post .afr-post-photo img { transition: transform .36s cubic-bezier(.2,.72,.22,1); }
   .afr-post:hover .afr-post-photo img { transform: scale(1.035); }
 }
+.afr-hero-motion-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  opacity: .84;
+}
+.afr-motion-route-lines path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: afr-motion-trace 1.65s cubic-bezier(.22,.72,.24,1) both;
+}
+.afr-motion-route-lines path:nth-child(2) { animation-delay: 160ms; }
+.afr-motion-route-lines path:nth-child(3) { animation-delay: 260ms; }
+.afr-motion-route-nodes {
+  animation: afr-motion-nodes .65s .85s ease-out both;
+}
+.afr-motion-orbits { animation: afr-motion-orbits 1.5s ease-out both; }
+@keyframes afr-motion-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes afr-motion-nodes { from { opacity: 0; } to { opacity: .66; } }
+@keyframes afr-motion-orbits { from { opacity: 0; } to { opacity: 1; } }
+
 @media (max-width: 740px) {
+  .afr-hero-motion-art { opacity: .45; }
+  .afr-home-hero::before,
+  .afr-home-hero::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    width: 104px;
+    height: 104px;
+    border: 1px dashed #4f71bb3b;
+    border-radius: 50%;
+    background: radial-gradient(circle closest-side, #1b5ea71c, transparent);
+    animation: afr-motion-orbits 1.3s ease-out both;
+  }
+  .afr-home-hero::before { left: -55px; top: 22%; }
+  .afr-home-hero::after { right: -54px; top: 49%; border-color: #ffbe0b2d; }
   :root { --afr-reveal: 420ms; --afr-stagger: 25ms; --afr-rise: 7px; }
   [data-afr-motion-visible='true'] { animation-duration: var(--afr-reveal); }
   [data-afr-motion-visible='true'][data-afr-motion-kind='hero'] { animation-duration: .52s; }
@@ -2173,6 +2213,8 @@ button {
   html { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .afr-motion-route-lines path, .afr-motion-route-nodes, .afr-motion-orbits,
+  .afr-home-hero::before, .afr-home-hero::after,
   [data-afr-motion-visible='true'] { animation: none !important; transform: none !important; }
   .afr-scroll-progress { display: none; }
   .afr-navgroup-trigger[aria-expanded='true'] .afr-nav-chevron { transition: none; }
@@ -2181,51 +2223,18 @@ button {
   .afr-button:active, .afr-post:hover .afr-post-photo img { transform: none !important; }
 }
 
-/* Homepage ribbons and single-pass type sequence. */
+/* Homepage circuit and single-pass type sequence. */
 @media (min-width: 741px) {
   .afr-rotate-word[data-long="true"] { font-size: min(1em, 6.6vw); }
 }
 @media (max-width: 740px) {
   .afr-rotate-word[data-long="true"] { font-size: min(1em, 8.5vw); }
 }
-.afr-signal {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(ellipse 30% 48% at 0 34%, #14347a66, transparent),
-              radial-gradient(ellipse 30% 48% at 100% 34%, #14347a66, transparent);
-}
-.afr-signal svg { position: absolute; top: 0; left: 0; width: 29%; height: 67%; }
-.afr-signal svg + svg { left: auto; right: 0; transform: rotate(180deg); top: 8%; }
-.afr-pulse { opacity: 0; }
-@media (max-width: 1050px) {
-  .afr-signal svg { width: 24%; height: 45%; top: 7%; }
-  .afr-signal svg + svg { top: 12%; }
-}
-@media (max-width: 740px) {
-  .afr-signal svg { width: 21%; height: 21%; top: 13%; }
-  .afr-signal svg + svg { top: 15%; }
-}
 @keyframes afr-draw { from { stroke-dashoffset: 1; } }
-@keyframes afr-transmit {
-  from { stroke-dashoffset: .08; opacity: 0; }
-  28%, 55% { opacity: 1; }
-  to { stroke-dashoffset: -1; opacity: 0; }
-}
 @keyframes afr-settle {
   from { opacity: .65; translate: 0 .45rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .afr-signal path:not(.afr-pulse) {
-    stroke-dasharray: 1;
-    animation: afr-draw 1.4s var(--afr-ease-out) backwards;
-  }
-  .afr-signal path:nth-child(even):not(.afr-pulse) { animation-delay: 120ms; }
-  .afr-signal .afr-pulse {
-    stroke-dasharray: .075 1;
-    animation: afr-transmit 1.5s .28s ease-in-out;
-  }
   [data-afr-step="1"] { --afr-index: 1; }
   [data-afr-step="2"] { --afr-index: 2; }
   [data-afr-step="3"] { --afr-index: 3; }

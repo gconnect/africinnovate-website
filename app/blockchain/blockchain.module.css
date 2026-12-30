@@ -1204,8 +1204,25 @@
 .opportunityPage .sourceCard svg { color:#f59e42; }
 .opportunityPage .listingFooter a:hover, .opportunityPage .guideLink:hover { color:#ffb366; }
 .trackControls { display:flex; gap:16px; align-items:flex-end; flex-wrap:wrap; padding-top:14px; }
-.trackControls > label:first-child { display:flex; flex-direction:column; gap:5px; font-size:.78rem; font-weight:700; color:var(--muted); flex:1; max-width:330px; }
-.trackControls select { width:100%; min-height:44px; color:var(--white); background:#0d1b3b; border:1px solid #57709f; border-radius:9px; padding:8px 12px; font:inherit; }
+.trackControls > label:first-child { display:flex; flex-direction:column; gap:5px; font-size:.78rem; font-weight:700; color:var(--muted); flex:1 1 250px; min-width:0; max-width:330px; }
+.trackControls select {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 40px 8px 14px;
+  color: var(--white);
+  background: #0d1b3b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+  border: 1px solid #57709f;
+  border-radius: 9px;
+  font: inherit;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.trackControls select:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (forced-colors: active) {
+  .trackControls select { appearance: auto; background-image: none; padding-right: 12px; }
+}
 .entryToggle { display:flex; align-items:center; gap:9px; min-height:44px; font-size:.82rem; color:var(--muted); cursor:pointer; }
 .entryToggle input { accent-color:#f59e42; width:18px; height:18px; }
 .trackTags { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
@@ -1214,7 +1231,7 @@
 .safetyCard { display:flex; align-items:flex-start; flex-wrap:wrap; gap:12px 24px; background:#0c1735; border:1px solid var(--border); border-radius:14px; padding:16px 20px; margin-top:24px; color:var(--muted); }
 .safetyCard h4 { color:var(--white); font-size:.95rem; font-weight:750; margin-top:2px; }
 .safetyCard ul { list-style:disc; padding-left:1em; font-size:.8rem; line-height:1.6; }
-@media(max-width:580px) { .trackControls { flex-direction:column; align-items:stretch; gap:3px; } .trackControls > label:first-child { max-width:none; } }
+@media(max-width:580px) { .trackControls { flex-direction:column; align-items:stretch; gap:3px; } .trackControls > label:first-child { flex: none; max-width:none; } }
 
 .trainerPool { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:clamp(18px,3vw,30px); background:#0c1c3c; border:1px solid #425a87; border-radius:18px; margin-bottom:24px; }
 .trainerPool h2 { font-size:clamp(1.35rem,2.8vw,2rem); margin:0 0 .6rem; }
